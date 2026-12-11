@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Product Management Study Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F2F3F5; --bg2:#E9EBEF; --surface:#FFFFFF; --surface2:#F7F8FA;
+  --ink:#14161C; --ink2:#4A4F5C; --ink3:#7A8090;
+  --line:#D9DCE3; --line2:#C6CAD4;
+  --amber:#FFB800; --amber-ink:#7A5200; --amber-soft:#FFF3D1;
+  --teal:#0E7C66; --teal-soft:#DDF2EC;
+  --red:#C0392B; --red-soft:#FBE7E3;
+  --green:#1E7D46; --green-soft:#E0F2E6;
+  --shadow:0 10px 30px rgba(20,22,28,.08);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1013; --bg2:#13161B; --surface:#171A20; --surface2:#1D212A;
+    --ink:#F2F0E9; --ink2:#B9BDC9; --ink3:#878D9C;
+    --line:#2A2E38; --line2:#3A3F4D;
+    --amber:#FFB800; --amber-ink:#FFD34D; --amber-soft:#2E2708;
+    --teal:#3ED3AE; --teal-soft:#0E2B24;
+    --red:#FF8A7A; --red-soft:#33150F;
+    --green:#5BD68A; --green-soft:#0F2B1A;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.12;margin:0}
+a{color:var(--teal)}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* signature progress line */
+#progressLine{position:fixed;top:0;left:0;height:3px;background:var(--amber);width:0%;z-index:60;transition:width .18s ease-out}
+#progressLine::after{content:"";position:absolute;right:-6px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+
+/* nav */
+nav{position:sticky;top:3px;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-in a{color:var(--ink2);text-decoration:none;font-size:.86rem;font-weight:600;padding:9px 12px;border-radius:999px;white-space:nowrap;min-height:2.25rem;display:inline-flex;align-items:center}
+.nav-in a:hover{background:var(--surface2);color:var(--ink)}
+.nav-pill{margin-left:auto;background:var(--amber);color:#1A1400;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+
+/* hero */
+.hero{padding:56px 0 40px;background:
+  radial-gradient(700px 340px at 85% -60px,color-mix(in srgb,var(--amber) 16%,transparent),transparent 65%),
+  linear-gradient(var(--bg),var(--bg))}
+.hero .dates{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-ink);font-weight:700}
+.hero h1{font-size:clamp(2.5rem,6.5vw,4.4rem);font-weight:600;letter-spacing:-.01em;margin:14px 0 6px}
+.hero h1 em{font-style:italic;color:var(--amber-ink)}
+.hero .sub{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--ink2);max-width:640px;margin:10px 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:999px;cursor:pointer;text-decoration:none;min-height:3rem;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-amber{background:var(--amber);border-color:var(--amber);color:#1A1400}
+.btn-amber:hover{background:#FFC61A}
+.btn-ghost{background:transparent}
+.btn-sm{padding:8px 16px;min-height:2.5rem;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(6,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:"Newsreader",serif;font-size:1.9rem;font-weight:700;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:.78rem;color:var(--ink2);font-weight:600}
+.daystrip{display:flex;gap:4px;margin-top:22px;flex-wrap:wrap}
+.daystrip i{width:14px;height:14px;border-radius:4px;background:var(--surface2);border:1px solid var(--line2);display:block}
+.daystrip i.done{background:var(--amber);border-color:var(--amber)}
+.daystrip i.today{outline:2px solid var(--amber);outline-offset:1px}
+
+/* sections */
+section{padding:44px 0 8px}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:600}
+.sec-head p{color:var(--ink2);max-width:680px;margin:8px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.reveal{opacity:1}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .stat{animation:riseIn .6s ease both}
+.hero .stat:nth-child(2){animation-delay:.06s}.hero .stat:nth-child(3){animation-delay:.12s}
+.hero .stat:nth-child(4){animation-delay:.18s}.hero .stat:nth-child(5){animation-delay:.24s}
+.hero .stat:nth-child(6){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){.hero .stat{animation:none}}
+
+/* today */
+.today-grid{display:grid;gap:16px}
+@media(min-width:900px){.today-grid{grid-template-columns:340px 1fr}}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.daynav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.daynav select{flex:1;min-width:170px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:600}
+.ringbox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px}
+.ringbox .cap{font-size:.85rem;color:var(--ink2);margin-top:10px;max-width:230px}
+.block{display:flex;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;align-items:flex-start;text-align:left;width:100%}
+.block .time{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.85rem;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;white-space:nowrap}
+.block h3{font-size:1.12rem;font-weight:600}
+.block p{margin:4px 0 8px;color:var(--ink2);font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal);margin-right:6px}
+.tag.amber{background:var(--amber-soft);color:var(--amber-ink)}
+.block .donebtn{margin-left:auto;flex:none;border-radius:999px;border:1.5px solid var(--line2);background:transparent;color:var(--ink2);font:inherit;font-weight:700;font-size:.85rem;padding:9px 16px;cursor:pointer;min-height:2.5rem}
+.block.is-done{border-color:var(--amber)}
+.block.is-done .donebtn{background:var(--amber);border-color:var(--amber);color:#1A1400}
+.block.is-done h3{text-decoration:line-through;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+
+/* weeks + day grid */
+.weeks{display:grid;gap:12px;margin-bottom:18px}
+@media(min-width:760px){.weeks{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.weeks{grid-template-columns:repeat(4,1fr)}}
+.week{padding:18px}
+.week h3{font-size:1.2rem;margin-bottom:4px}
+.week .wk-dates{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--ink3);letter-spacing:.06em}
+.week p{font-size:.88rem;color:var(--ink2);margin:8px 0 0}
+.week .wk-bar{height:6px;border-radius:99px;background:var(--surface2);margin-top:12px;overflow:hidden}
+.week .wk-bar i{display:block;height:100%;background:var(--amber);width:0%;transition:width .5s ease}
+.daygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(min-width:760px){.daygrid{grid-template-columns:repeat(10,1fr)}}
+.daycell{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 4px 7px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-height:3.4rem;transition:border-color .15s ease,transform .15s ease}
+.daycell:hover{transform:translateY(-2px);border-color:var(--amber)}
+.daycell b{display:block;font-family:"Newsreader",serif;font-size:1.05rem;line-height:1.1}
+.daycell span{font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.daycell.done{background:var(--amber-soft);border-color:var(--amber)}
+.daycell.sel{outline:2px solid var(--amber);outline-offset:1px}
+
+/* modules */
+.modgrid{display:grid;gap:14px}
+@media(min-width:760px){.modgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.modgrid{grid-template-columns:repeat(3,1fr)}}
+.mod{padding:20px;display:flex;flex-direction:column}
+.mod .num{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;color:var(--amber-ink);letter-spacing:.1em}
+.mod h3{font-size:1.3rem;margin:6px 0 8px}
+.mod p{font-size:.9rem;color:var(--ink2);margin:0 0 12px}
+.mod .meta{font-size:.8rem;color:var(--ink3);margin-bottom:12px}
+.mod details{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.mod summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:8px 0;list-style:none}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary::after{content:"+";float:right;color:var(--amber-ink);font-size:1.1rem}
+.mod details[open ] summary::after{content:"–"}
+.mod .inside{font-size:.88rem;color:var(--ink2)}
+.mod .inside b{color:var(--ink)}
+.mod .inside ul{margin:6px 0 12px;padding-left:18px}
+.mod .inside li{margin-bottom:4px}
+.src-free{color:var(--green);font-weight:700}
+.src-paid{color:var(--amber-ink);font-weight:700}
+.confrow{display:flex;gap:6px;margin-top:12px;align-items:center}
+.confrow span{font-size:.78rem;font-weight:700;color:var(--ink3);margin-right:2px}
+.confbtn{flex:1;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;padding:8px 4px;cursor:pointer;min-height:2.4rem}
+.confbtn.on-r{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.confbtn.on-a{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.confbtn.on-g{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+
+/* science */
+.sci{display:grid;gap:12px}
+@media(min-width:760px){.sci{grid-template-columns:repeat(2,1fr)}}
+.sci-item{padding:18px 20px;display:flex;gap:16px}
+.sci-item .n{font-family:"Newsreader",serif;font-style:italic;font-size:1.6rem;color:var(--amber-ink);line-height:1;flex:none;width:34px}
+.sci-item h3{font-size:1.15rem;margin-bottom:4px}
+.sci-item p{margin:0;font-size:.9rem;color:var(--ink2)}
+.sci-item p b{color:var(--ink)}
+
+/* timer */
+.timer-grid{display:grid;gap:16px}
+@media(min-width:900px){.timer-grid{grid-template-columns:380px 1fr}}
+.timerbox{padding:24px;text-align:center}
+.timer-ring{position:relative;width:230px;height:230px;margin:6px auto 14px}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring .tlabel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-ring .ttime{font-family:"JetBrains Mono",monospace;font-size:2.6rem;font-weight:700;line-height:1}
+.timer-ring .tmode{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-top:6px}
+.modebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.modebtns button{border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);border-radius:999px;font:inherit;font-weight:700;font-size:.85rem;padding:9px 16px;cursor:pointer;min-height:2.5rem}
+.modebtns button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cycles{display:flex;gap:7px;justify-content:center;margin-top:14px}
+.cycles i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line2);display:block}
+.cycles i.full{background:var(--amber);border-color:var(--amber)}
+.timer-side{padding:22px}
+.timer-side h3{font-size:1.25rem;margin-bottom:8px}
+.timer-side p,.timer-side li{font-size:.92rem;color:var(--ink2)}
+.timer-side ul{padding-left:18px;margin:8px 0}
+.timer-side li{margin-bottom:6px}
+.timer-side li b{color:var(--ink)}
+
+/* feynman + flashcards + quiz */
+.lab-grid{display:grid;gap:16px}
+@media(min-width:900px){.lab-grid{grid-template-columns:1fr 1fr}}
+.lab{padding:22px}
+.lab h3{font-size:1.3rem;margin-bottom:6px}
+.lab p{font-size:.92rem;color:var(--ink2)}
+.lab select,.lab textarea{width:100%;border:1px solid var(--line2);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;padding:12px;margin-top:10px}
+.lab textarea{min-height:150px;resize:vertical;line-height:1.6}
+.lab .prompt{background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.93rem;margin-top:12px}
+.lab .prompt b{color:var(--amber-ink)}
+.fey-result{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem;display:none}
+.fey-result.show{display:block}
+.scorebar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}
+.scorebar i{display:block;height:100%;background:var(--amber);width:0%;transition:width .6s ease}
+.jargon{display:inline-block;background:var(--red-soft);color:var(--red);border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:700;margin:2px 2px 2px 0}
+.flash-stage{perspective:900px;margin-top:12px}
+.flash{position:relative;height:210px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.3,1);width:100%;border:0;background:transparent;padding:0;font:inherit;color:var(--ink)}
+.flash.flipped{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--line2);border-radius:16px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.flash .face.back{transform:rotateY(180deg);background:var(--amber-soft);border-color:var(--amber)}
+.flash .face .fk{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.flash .face .fq{font-family:"Newsreader",serif;font-size:1.25rem;line-height:1.3}
+.flash .face .fa{font-size:.98rem;line-height:1.5}
+.srs-btns{display:flex;gap:8px;margin-top:14px}
+.srs-btns button{flex:1;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;padding:11px 6px;cursor:pointer;min-height:3rem;font-size:.88rem}
+.srs-btns button small{display:block;font-weight:500;color:var(--ink3);font-size:.72rem;margin-top:2px}
+.srs-btns .again:hover{border-color:var(--red)}
+.srs-btns .good:hover{border-color:var(--amber)}
+.srs-btns .easy:hover{border-color:var(--green)}
+.quiz-q{border-top:1px solid var(--line);padding:14px 0 4px}
+.quiz-q:first-of-type{border-top:0}
+.quiz-q h4{margin:0 0 10px;font-size:.98rem}
+.quiz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:.92rem;min-height:2.75rem}
+.quiz-q label:hover{border-color:var(--amber)}
+.quiz-q input{width:20px;height:20px;margin-top:2px;accent-color:var(--amber);flex:none}
+.quiz-q label.right{border-color:var(--green);background:var(--green-soft)}
+.quiz-q label.wrong{border-color:var(--red);background:var(--red-soft)}
+.quiz-score{font-weight:800;margin-top:10px}
+
+/* portfolio + certs */
+.rows{display:flex;flex-direction:column;gap:10px}
+.prow{padding:16px 18px;display:grid;gap:8px}
+@media(min-width:820px){.prow{grid-template-columns:1fr auto;align-items:center}}
+.prow h3{font-size:1.08rem}
+.prow .repo{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--teal);word-break:break-all}
+.prow p{margin:2px 0 0;font-size:.88rem;color:var(--ink2)}
+.statusbtns{display:flex;gap:6px;flex:none}
+.statusbtns button{border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;padding:8px 14px;cursor:pointer;min-height:2.5rem}
+.statusbtns button.on-build{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.statusbtns button.on-live{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.checkgrid{display:grid;gap:10px}
+@media(min-width:760px){.checkgrid{grid-template-columns:repeat(2,1fr)}}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:3.5rem}
+.check input{width:22px;height:22px;accent-color:var(--amber);flex:none;margin-top:2px}
+.check .ct{font-weight:700;font-size:.95rem}
+.check .cd{font-size:.83rem;color:var(--ink2)}
+.check .cbadge{margin-left:auto;flex:none;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:999px}
+.badge-free{background:var(--green-soft);color:var(--green)}
+.badge-paid{background:var(--amber-soft);color:var(--amber-ink)}
+.check:has(input:checked){border-color:var(--amber)}
+.check:has(input:checked) .ct{text-decoration:line-through;text-decoration-color:var(--amber)}
+.group-label{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:22px 0 10px}
+.progress-track{height:10px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.progress-track i{display:block;height:100%;background:var(--amber);width:0%;transition:width .5s ease}
+
+/* progress dashboard */
+.dash{display:grid;gap:12px}
+@media(min-width:760px){.dash{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.dash{grid-template-columns:repeat(3,1fr)}}
+.dash .d{padding:18px}
+.dash .d b{font-family:"Newsreader",serif;font-size:2rem;display:block;line-height:1}
+.dash .d span{font-size:.85rem;color:var(--ink2);font-weight:600}
+.dash .d .progress-track{margin-top:12px}
+.note-card{padding:20px 22px;margin-top:14px}
+.note-card h3{font-size:1.2rem;margin-bottom:6px}
+.note-card p{margin:0;font-size:.93rem;color:var(--ink2)}
+.note-card p b{color:var(--ink)}
+.books{display:flex;flex-wrap:wrap;gap:8px}
+.books span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.83rem;font-weight:600}
+.books span i{font-style:normal;color:var(--ink3)}
+footer{padding:44px 0 30px;color:var(--ink3);font-size:.85rem}
+footer .wrap{border-top:1px solid var(--line);padding-top:20px}
+.toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.check{min-width:0}.check>span{min-width:0;overflow-wrap:anywhere}.check .ct,.check .cd{overflow-wrap:anywhere}.checkgrid,.final-grid{min-width:0}
+/* === LINKS, CALENDAR COURSES, MODAL, INSPIRATIONS, FINAL CHECKLIST === */
+.course-link{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.course-link:hover{color:var(--ink)}
+.small-update{font-size:.72rem;font-weight:700;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:5px 10px;cursor:pointer;color:var(--ink2)}
+.small-update:hover{border-color:var(--amber);color:var(--ink)}
+.cal-list{display:grid;gap:10px}
+@media(min-width:760px){.cal-list{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.cal-list{grid-template-columns:repeat(3,1fr)}}
+.cal-course{padding:16px;display:flex;flex-direction:column;gap:8px}
+.cal-course h4{margin:0;font-size:1rem;line-height:1.3}
+.cal-course .days{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);font-weight:700}
+.cal-course p{margin:0;font-size:.86rem;color:var(--ink2)}
+.cal-course .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.pill-btn{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:8px 14px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.pill-btn.primary{background:var(--amber);border-color:var(--amber);color:#1A1400}
+.pill-btn.done{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,12,16,.72);z-index:90;display:none;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:700px){.modal-overlay{align-items:center;padding:20px}}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);color:var(--ink);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px;position:relative}
+@media(min-width:700px){.modal{border-radius:20px}}
+.modal-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:var(--surface);font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800}
+.modal-close:hover{background:var(--amber);border-color:var(--amber)}
+.inspo-grid{display:grid;gap:12px}
+@media(min-width:760px){.inspo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.inspo-grid{grid-template-columns:repeat(3,1fr)}}
+.inspo{padding:16px}
+.inspo h4{margin:0 0 4px;font-size:.98rem}
+.inspo p{margin:0;font-size:.85rem;color:var(--ink2)}
+.inspo a{font-size:.83rem;font-weight:700}
+.final-grid{display:grid;gap:10px}
+@media(min-width:760px){.final-grid{grid-template-columns:repeat(2,1fr)}}
+.link-drawer{position:fixed;inset:auto 0 0 0;max-height:78vh;overflow:auto;background:var(--surface);border-top:2px solid var(--amber);z-index:95;padding:20px;display:none;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.link-drawer.open{display:block}
+.link-drawer input{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit;font-size:.88rem;margin:4px 0 10px}
+.book-link-card{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px}
+.module-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.module-nav select{padding:9px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem}
+
+
+/* === ROADMAP.SH IMPORT: map, month calendar, states, videos, settings === */
+.corechip{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--green-soft);color:var(--green);margin-right:6px}
+.optchip{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);margin-right:6px}
+.statebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.statebtns button{border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;padding:7px 12px;cursor:pointer;min-height:2.3rem}
+.statebtns button.on-learn{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.statebtns button.on-skip{background:var(--surface);border-color:var(--ink3);color:var(--ink3);text-decoration:line-through}
+.statebtns button.on-done{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.p0box{background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;padding:10px 12px;font-size:.85rem;margin:0 0 12px;color:var(--ink)}
+.maplist{display:flex;flex-direction:column;gap:0}
+.mapnode{display:flex;gap:14px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);align-items:flex-start}
+.mapnode:first-child{border-radius:16px 16px 0 0}.mapnode:last-child{border-radius:0 0 16px 16px}
+.mapnode .dot{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.8rem;background:var(--surface2)}
+.mapnode.done .dot{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.mapnode.here{border-color:var(--amber);background:var(--amber-soft)}
+.mapnode.here .dot{background:var(--amber);border-color:var(--amber);color:#1A1400}
+.mapnode h4{margin:0;font-size:1rem}
+.mapnode p{margin:2px 0 0;font-size:.83rem;color:var(--ink2)}
+.youhere{font-size:.68rem;font-weight:800;letter-spacing:.08em;background:var(--amber);color:#1A1400;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.mcal{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);margin-bottom:18px}
+.mcal-head,.mcal-week{display:grid;grid-template-columns:repeat(7,1fr)}
+.mcal-head div{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.mcal-week{border-bottom:1px solid var(--line)}
+.mcal-week:last-child{border-bottom:0}
+.mcal-day{min-height:52px;padding:6px 8px;border-right:1px solid var(--line);font-size:.78rem}
+.mcal-day:last-child{border-right:0}
+.mcal-day.out{color:var(--ink3);background:var(--surface2)}
+.mcal-day b{font-family:"Newsreader",serif;font-size:.95rem}
+.mcal-day.today{outline:2px solid var(--amber);outline-offset:-2px}
+.mcal-bars{padding:0 8px 8px;display:flex;flex-direction:column;gap:4px}
+.mcal-bar{min-height:22px;border-radius:6px;background:var(--amber);color:#1A1400;font-size:.68rem;font-weight:800;display:flex;align-items:center;padding:3px 8px;white-space:normal;overflow:visible;line-height:1.25;overflow-wrap:anywhere;box-sizing:border-box;max-width:100%}
+.mcal-bar.cont{background:var(--amber-soft);color:var(--amber-ink);border:1px dashed var(--amber)}
+.mcal-bar.done{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.vidgrid{display:grid;gap:10px}
+@media(min-width:760px){.vidgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.vidgrid{grid-template-columns:repeat(3,1fr)}}
+.vid{padding:14px 16px}
+.vid h4{margin:0 0 4px;font-size:.95rem;line-height:1.35}
+.vid p{margin:0;font-size:.82rem;color:var(--ink2)}
+.searchbar{width:100%;padding:12px 16px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:16px}
+.editedtag{font-size:.68rem;font-weight:800;color:var(--amber-ink);background:var(--amber-soft);border-radius:999px;padding:2px 8px;margin-left:8px}
+#resetModuleSel{max-width:100%;min-width:0;flex:1 1 180px}
+.module-nav{max-width:100%}
+.module-nav select{flex:1 1 180px;min-width:0;max-width:100%}
+select{max-width:100%}
+@media print{ nav,#timer,#practice,.hero-cta,.toast,.modal-overlay,.link-drawer{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body>
+<div id="progressLine"></div>
+
+<nav><div class="wrap nav-in">
+  <a href="#today">Today</a><a href="#plan">30-day plan</a><a href="#map">Map</a><a href="#modules">Modules</a><a href="#videos">Videos</a>
+  <a href="#timer">Focus timer</a><a href="#practice">Practice</a><a href="#portfolio">Portfolio</a>
+  <a href="#certs">Certifications</a><a href="#calendar">Calendar courses</a><a href="#inspirations">Inspirations</a><a href="#final">Final checklist</a><a href="#progress">Progress</a><a href="#settings">Settings</a><button class="small-update" id="navUpdateLinks" style="margin-left:6px">↻ update links</button>
+  <span class="nav-pill" id="navPct">0% of plan</span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="dates">Wed 9 Dec 2026 → Thu 7 Jan 2027 · 30 days · offline · free</div>
+  <h1>Product Management,<br /><em>one month, five hours a day.</em></h1>
+  <p class="sub">Your six source roadmaps compressed into a single 30-day sprint: 12 modules, a portfolio build for every module on GitHub, the Feynman technique after every lesson, and science-backed review that makes it stick.</p>
+  <div class="hero-cta">
+    <a class="btn btn-amber" href="#today">Start today's session</a>
+    <a class="btn" href="#modules">See the 12 modules</a><a class="btn btn-ghost" href="#calendar">Calendar courses → speed-run friendly</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-count="30">0</b><span>days, start to finish</span></div>
+    <div class="stat"><b data-count="5">0</b><span>hours of study a day</span></div>
+    <div class="stat"><b data-count="150">0</b><span>total hours in the plan</span></div>
+    <div class="stat"><b data-count="12">0</b><span>modules from your roadmaps</span></div>
+    <div class="stat"><b data-count="12">0</b><span>GitHub portfolio builds</span></div>
+    <div class="stat"><b data-count="136">0</b><span>interview questions banked</span></div>
+  </div>
+  <div class="daystrip" id="dayStrip" aria-label="30 day progress strip"></div>
+</div></header>
+
+<main class="wrap">
+
+<!-- TODAY -->
+<section id="today">
+  <div class="sec-head reveal"><h2>Today</h2>
+  <p>Every day runs the same 5-hour shape, so you never decide what to do next — you just start the next block. Learn, teach it back, practise it, build with it, then review what is due.</p></div>
+  <div class="today-grid">
+    <div class="card ringbox reveal">
+      <div class="daynav" style="width:100%">
+        <button id="prevDay" aria-label="Previous day">‹</button>
+        <select id="daySelect" aria-label="Choose a study day"></select>
+        <button id="nextDay" aria-label="Next day">›</button>
+      </div>
+      <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+        <circle cx="85" cy="85" r="74" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle id="dayRing" cx="85" cy="85" r="74" fill="none" stroke="var(--amber)" stroke-width="10" stroke-linecap="round" stroke-dasharray="464.96" stroke-dashoffset="464.96" transform="rotate(-90 85 85)" style="transition:stroke-dashoffset .6s ease"/>
+        <text id="dayRingTxt" x="85" y="80" text-anchor="middle" font-family="Newsreader,serif" font-size="30" font-weight="700" fill="var(--ink)">0 / 5</text>
+        <text x="85" y="104" text-anchor="middle" font-size="12" fill="var(--ink3)" font-weight="600">blocks done</text>
+      </svg>
+      <div class="cap" id="dayFocus">Focus loads here.</div>
+      <button class="btn btn-sm" id="markDay" style="margin-top:14px">Mark whole day done</button>
+    </div>
+    <div class="reveal"><div id="blockList"></div></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="sec-head reveal"><h2>The 30-day plan</h2>
+  <p>Doc 1 governs where your roadmaps disagreed. Enoverlab is skipped. The four phases of the original roadmap are compressed into four weeks — tap any day to load it in Today.</p></div>
+  <div class="weeks" id="weekCards"></div>
+  <div class="daygrid reveal" id="dayGrid"></div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="sec-head reveal"><h2>The 12 modules</h2>
+  <p>Reordered to match <a class="course-link" data-link-key="roadmap-sh" href="https://roadmap.sh/product-manager" target="_blank" rel="noopener">roadmap.sh/product-manager ↗</a>: strategy moves up to 3rd, everything after it steps down one, Modules 1, 2 and 8–12 do not move. Written from your six source files. Every course below is a live link — click to open, study, then close with the <b>✕</b> in the course viewer to mark it complete. You can do more than one a day and speed-run. Free, certificate-bearing sources come first; paid options are marked optional. <button class="small-update" onclick="openLinkEditor()">↻ update links</button> if any link is dead.</p></div>
+  <input class="searchbar" id="siteSearch" type="search" placeholder="Search modules, lessons, flashcards and quiz questions…" aria-label="Search lessons, notes and questions" />
+  <div class="modgrid" id="modGrid"></div><p id="searchNote" style="font-size:.85rem;color:var(--ink2)"></p>
+</section>
+
+<!-- VISUAL MAP (roadmap.sh import) -->
+<section id="map">
+  <div class="sec-head reveal"><h2>The map — all 12 modules, top to bottom</h2>
+  <p>roadmap.sh is a wall chart: boxes joined top to bottom, in learning order. This is that view for your plan — the same 12 modules in the new order, with a <b>You are here</b> marker on the module your current day falls in, and each module's state: Done, Learning, or Skip. Nothing is locked — open any module on day one.</p></div>
+  <div class="maplist reveal" id="mapList"></div>
+</section>
+
+<!-- SCIENCE -->
+<section id="science">
+  <div class="sec-head reveal"><h2>How the studying works</h2>
+  <p>Seven techniques with real evidence behind them, each wired into a screen in this planner — not a tips list.</p></div>
+  <div class="sci">
+    <div class="card sci-item reveal"><div class="n">1</div><div><h3>Retrieval practice</h3><p>Testing yourself beats re-reading. <b>Where:</b> the quiz and flashcards below always come before re-opening a lesson.</p></div></div>
+    <div class="card sci-item reveal"><div class="n">2</div><div><h3>Spaced repetition</h3><p>Reviews land just before you would forget — 1, 3, 7, then 14 days out. <b>Where:</b> flashcard scheduling and the daily Review block.</p></div></div>
+    <div class="card sci-item reveal"><div class="n">3</div><div><h3>The Feynman technique</h3><p>Explain it out loud in plain language, as if teaching a beginner. Where you stumble or hide behind jargon is exactly the gap. <b>Where:</b> the Feynman Lab, after every lesson.</p></div></div>
+    <div class="card sci-item reveal"><div class="n">4</div><div><h3>Interleaving</h3><p>Mixing topics in one session feels harder and retains better than drilling one topic. <b>Where:</b> the Practice block rotates yesterday's and today's modules.</p></div></div>
+    <div class="card sci-item reveal"><div class="n">5</div><div><h3>Elaboration</h3><p>Asking “why does this work?” and “how does it connect?” builds durable memory. <b>Where:</b> every module ends with a why/how prompt in its portfolio build.</p></div></div>
+    <div class="card sci-item reveal"><div class="n">6</div><div><h3>Dual coding</h3><p>Words plus one simple visual — a diagram, a tree, a chart — beat words alone. <b>Where:</b> each portfolio artifact requires one visual: an OST, a RICE chart, a dashboard mockup.</p></div></div>
+    <div class="card sci-item reveal"><div class="n">7</div><div><h3>Focused work, real breaks, sleep</h3><p>Short focused blocks with genuine breaks protect attention; sleep consolidates the day's learning. <b>Where:</b> the 25 / 5 timer below, and a hard stop at 5 hours.</p></div></div>
+  </div>
+</section>
+
+<!-- TIMER -->
+<section id="timer">
+  <div class="sec-head reveal"><h2>Focus timer</h2>
+  <p>25 minutes of work, 5 minutes of break, a longer 15-minute break after four blocks. Start it from the block you are on and let the cycles carry the day.</p></div>
+  <div class="timer-grid">
+    <div class="card timerbox reveal">
+      <div class="modebtns" role="group" aria-label="Timer mode">
+        <button data-mode="work" class="on">Work · 25</button>
+        <button data-mode="short">Break · 5</button>
+        <button data-mode="long">Long break · 15</button>
+      </div>
+      <div class="timer-ring">
+        <svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true">
+          <circle cx="115" cy="115" r="104" fill="none" stroke="var(--line)" stroke-width="9"/>
+          <circle id="timerArc" cx="115" cy="115" r="104" fill="none" stroke="var(--amber)" stroke-width="9" stroke-linecap="round" stroke-dasharray="653.45" stroke-dashoffset="0"/>
+        </svg>
+        <div class="tlabel"><div class="ttime" id="timerTime">25:00</div><div class="tmode" id="timerMode">Work block</div></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-amber btn-sm" id="timerToggle">Start</button>
+        <button class="btn btn-sm" id="timerReset">Reset</button>
+      </div>
+      <div class="cycles" id="cycleDots" aria-label="Completed work cycles"></div>
+      <p style="font-size:.85rem;color:var(--ink2);margin:12px 0 0"><span id="focusCount">0</span> work blocks completed this session</p>
+    </div>
+    <div class="card timer-side reveal">
+      <h3>Run the day in cycles</h3>
+      <p>Your 5 hours are ten work blocks. The shape of a day:</p>
+      <ul>
+        <li><b>Blocks 1–3 · Learn (90 min)</b> — the day's module, notes closed at the end, then recall from memory.</li>
+        <li><b>Block 4 + break · Feynman (45 min)</b> — teach the concept aloud, log every stumble.</li>
+        <li><b>Blocks 5–6 · Practice (60 min)</b> — quiz, flashcards due today, one interleaved set from earlier modules.</li>
+        <li><b>Blocks 7–8 · Portfolio (60 min)</b> — build today's slice of the module's GitHub artifact.</li>
+        <li><b>Block 9–10 · Review (45 min)</b> — spaced reviews due, confidence ratings, plan tomorrow's first block.</li>
+      </ul>
+      <p>When the long break arrives, actually leave the desk. Attention restored beats minutes logged.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section id="practice">
+  <div class="sec-head reveal"><h2>Practice: Feynman, flashcards, quiz</h2>
+  <p>Three ways to find out what you actually know — now linked to the module you are on. Use the module picker to stay on your current course, or skip / fast-forward to any module. Every practice item opens in a viewer with an <b>✕</b> to mark it complete. Do these with notes closed. <button class="small-update" onclick="openLinkEditor()">↻ update links</button></p></div>
+  <div class="module-nav card" style="padding:14px 16px;margin-bottom:16px">
+    <strong style="font-size:.92rem">Current module for Practice:</strong>
+    <select id="practiceModuleSelect" aria-label="Practice module"></select>
+    <button class="pill-btn" id="practicePrev">← Prev module</button>
+    <button class="pill-btn" id="practiceNext">Skip / Fast-forward →</button>
+    <span id="practiceModuleNote" style="font-size:.85rem;color:var(--ink2)"></span>
+    <button class="pill-btn primary" id="openCurrentCourse">Open current course ↗</button>
+  </div>
+  <div class="lab-grid">
+    <div class="card lab reveal">
+      <h3>Feynman Lab</h3>
+      <p>Pick a concept, explain it below in plain words — as if teaching a beginner — then check it. Jargon and long tangled sentences are where the gaps hide.</p>
+      <select id="feyModule" aria-label="Concept to explain"></select>
+      <div class="prompt" id="feyPrompt"></div>
+      <textarea id="feyText" placeholder="Type your explanation here, the way you would say it out loud to a beginner…" aria-label="Your plain-language explanation"></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn btn-amber btn-sm" id="feyCheck">Check my explanation</button><button class="pill-btn" data-complete-practice="feynman">✕ Mark Feynman complete</button>
+        <button class="btn btn-sm" id="feyClear">Clear</button>
+      </div>
+      <div class="fey-result" id="feyResult"></div>
+    </div>
+    <div>
+      <div class="card lab reveal">
+        <h3>Flashcards · spaced repetition</h3>
+        <p>Tap the card to flip it. Be honest with the grade — the schedule is only as good as your honesty. <span id="deckPos" class="mono" style="font-size:.85rem"></span></p>
+        <div class="flash-stage"><button class="flash" id="flashCard" aria-label="Flashcard, tap to flip">
+          <span class="face front"><span class="fk" id="flashTag">Concept</span><span class="fq" id="flashQ"></span><span style="font-size:.78rem;color:var(--ink3);margin-top:12px">Tap to reveal</span></span>
+          <span class="face back"><span class="fk">Answer</span><span class="fa" id="flashA"></span></span>
+        </button></div>
+        <div class="srs-btns">
+          <button class="again" id="srsAgain">Again<small>review tomorrow</small></button>
+          <button class="good" id="srsGood">Good<small>review in 3 days</small></button>
+          <button class="easy" id="srsEasy">Easy<small>review in 7 days</small></button>
+        </div>
+        <p style="font-size:.85rem;color:var(--ink2);margin-top:12px" id="srsStatus"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="pill-btn" id="flashPrev">← Prev card</button><button class="pill-btn" id="flashNext">Skip card →</button><button class="pill-btn" data-complete-practice="flashcards">✕ Mark flashcards complete</button></div>
+      </div>
+      <div class="card lab reveal" style="margin-top:16px">
+        <h3>Retrieval quiz</h3>
+        <p>Six questions across the modules. Answer from memory first — that effort is the learning.</p>
+        <div id="quizBox"></div>
+        <button class="btn btn-amber btn-sm" id="quizCheck" style="margin-top:12px">Check answers</button> <button class="pill-btn" data-complete-practice="quiz" style="margin-left:8px">✕ Mark quiz complete</button> <button class="pill-btn" id="quizSkip">Skip / next module quiz →</button>
+        <div class="quiz-score" id="quizScore" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="sec-head reveal"><h2>Portfolio: one build per module</h2>
+  <p>Every module ends in a public GitHub repository a recruiter can open — proof of understanding, not just a claim of it. The six anchor artifacts from your roadmap (PRD, RICE matrix, competitive analysis, A/B test design, AI framing memo, model decision brief) sit inside modules 8, 4, 3, 7, 9 and 12. Create the repo, build in the open, mark it live here. Need a reference first? See <a href="#inspirations"><b>inspirations</b></a> below — real portfolios per module.</p></div>
+  <div class="rows" id="portfolioRows"></div>
+  <div class="card note-card reveal">
+    <h3>The anchor product</h3>
+    <p>Your roadmaps anchor the case studies on <b>Moniepoint agent banking</b> — Lagos fintech context, offline-first UX, NIBSS rails, agent commission model. Keep one anchor across artifacts 1–4 so the portfolio reads as one deep story, not twelve shallow ones. Lead every README with the outcome, then context, problem, process, solution, impact.</p>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="sec-head reveal"><h2>Certification to-do checklist</h2>
+  <p>Free, certificate- or badge-bearing sources first — those are the plan. Paid options follow, clearly marked. Verified by opening on 8 Dec 2026: <a class="course-link" data-link-key="ibm-pm" href="https://www.coursera.org/professional-certificates/ibm-product-manager" target="_blank" rel="noopener">IBM PM on Coursera ↗</a> · <a class="course-link" data-link-key="ibm-rag" href="https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai" target="_blank" rel="noopener">IBM RAG &amp; Agentic AI ↗</a> · <a class="course-link" data-link-key="hf-unit0" href="https://huggingface.co/learn/agents-course/unit0/introduction" target="_blank" rel="noopener">Hugging Face Agents Unit 0 ↗</a>. Flagged, not presented as available: Postman Student Expert (reported discontinued 23 Mar 2026) and Product School free micro-certs (reported closed Apr–May 2026, unsettled). Enoverlab excluded. <button class="small-update" onclick="openLinkEditor()">↻ update links</button></p></div>
+  <div class="card reveal" style="padding:18px 20px;margin-bottom:6px">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700"><span id="certCount">0 of 0 complete</span><span class="mono" id="certPct" style="color:var(--amber-ink)">0%</span></div>
+    <div class="progress-track" style="margin-top:10px"><i id="certBar"></i></div>
+  </div>
+  <div id="certList"></div>
+</section>
+
+<!-- INTERVIEW -->
+<section id="interview">
+  <div class="sec-head reveal"><h2>Interview bank</h2>
+  <p>136 questions from your interview prep doc: 21 with model answers, 115 rapid-fire. In a 30-day sprint these live in Week 4 — two rapid-fire rounds a day, answered aloud in 3–5 minutes, structure first.</p></div>
+  <div class="dash">
+    <div class="card d reveal"><b>21</b><span>model-answer questions — Google, Microsoft, Amazon &amp; Twitch, YC startups, AI mastery (Q16–Q21)</span></div>
+    <div class="card d reveal"><b>115</b><span>rapid-fire — 30 product sense · 20 metrics · 20 strategy · 20 behavioural · 10 estimation · 15 AI</span></div>
+    <div class="card d reveal"><b>10</b><span>Nigeria-specific — Lagos ride-hailing estimation, WhatsApp messages per hour in Nigeria, mobile banking market size, fintech expansion calls</span></div>
+  </div>
+  <div class="card note-card reveal">
+    <h3>Interview prep — click to practise</h3>
+  <p style="margin-bottom:12px">
+    <a class="course-link" data-link-key="interview-decode" href="https://aced.io" target="_blank" rel="noopener">Aced (formerly Exponent) — PM interview practice ↗</a> ·
+    <a class="course-link" data-link-key="interview-igotanoffer" href="https://igotanoffer.com/blogs/product-manager" target="_blank" rel="noopener">IGotAnOffer — PM guides &amp; questions ↗</a> ·
+    <a class="course-link" data-link-key="interview-lewis" href="https://www.lewis-lin.com/" target="_blank" rel="noopener">Lewis Lin — Decode &amp; Conquer resources ↗</a> ·
+    <a class="course-link" data-link-key="interview-cracking" href="https://www.crackingthepminterview.com/" target="_blank" rel="noopener">Cracking the PM Interview ↗</a> ·
+    <a class="course-link" data-link-key="interview-product" href="https://productschool.com/resources" target="_blank" rel="noopener">Product School interview resources ↗</a> ·
+    <a class="course-link" data-link-key="adplist" href="https://adplist.org/" target="_blank" rel="noopener">ADPList mentorship ↗</a> <span style="font-size:.82rem">(sign-up free; a Verified membership is charged at first booking — not free as Doc 1 says)</span> ·
+    <a class="course-link" data-link-key="hello-interview" href="https://www.hellointerview.com/learn/courses/system-design/lesson/orientation/delivery" target="_blank" rel="noopener">Hello Interview — system design delivery framework ↗</a>
+    <button class="small-update" onclick="openLinkEditor()">↻ update links</button>
+  </p>
+  <h3>Night-before checklist (30 minutes)</h3>
+    <p>“Tell me about yourself” in 90 seconds, practised aloud · 3 STAR stories reviewed — failure, conflict, impact with numbers · AARRR, RICE, CIRCLES and STAR known cold · the company's latest product announcements read · 3 questions ready for the interviewer · their North Star metric, if public · AI categories reviewed — at least one AI question is coming.</p>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress">
+  <div class="sec-head reveal"><h2>Progress</h2>
+  <p>Everything on this page feeds these numbers. A role is already held — this sprint is about better opportunities, so the portfolio and certificates are the evidence that travels.</p></div>
+  <div class="dash" id="dashGrid"></div>
+  <div class="card note-card reveal">
+    <h3>Applications run on automation</h3>
+    <p>The 100-applications-a-day target is <b>not manual homework</b> — it runs through <b>your job-application automation</b> while you study. Your job in this planner is the input that makes those applications land: a live portfolio, earned certificates, and interview answers you have practised out loud.</p>
+  </div>
+  <div class="card note-card reveal">
+    <h3>The 15 books behind the modules</h3>
+    <p style="margin-bottom:12px">Synthesised in your crash course — read the synthesis first, the full book only where your roadmap says so.</p>
+    <div class="books" id="bookList"></div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button class="btn btn-sm" id="resetBtn">Reset this session</button>
+    <span style="font-size:.83rem;color:var(--ink3)">Clears today's ticks, confidence ratings, checklist and card grades, including the saved copy on this device.</span>
+  </div>
+</section>
+
+
+<!-- CALENDAR COURSES -->
+<section id="calendar">
+  <div class="sec-head"><h2>Calendar courses — arranged by day</h2>
+  <p>Every course stands alone on its own card, on the days where it falls — no course is bundled inside another course. A module can span 2–3 days, but you can knock off several days in one sitting — open a course, finish it, and close with <b>✕</b> to mark that course complete; the same tick shows in its module and in the Final checklist. Speed-run is allowed: complete courses in any order, more than one per day. <button class="small-update" onclick="openLinkEditor()">↻ update links</button></p></div>
+  <h3 class="group-label">Month view — Wed 9 Dec 2026 → Thu 7 Jan 2027 · every day carries its own module chip — each day stands alone, nothing is continued under another day</h3>
+  <div class="mcal reveal" id="monthCal" aria-label="Month view calendar with module bars"></div>
+  <div class="cal-list" id="calCourseList"></div>
+  <div class="card note-card"><h3>How speed-running works</h3><p>Your <b>Today</b> day still moves one day at a time, but course completion is separate. If you finish Module 3 on Day 1, it stays ticked wherever it appears in the calendar. Practice (Feynman, flashcards, quiz) follows the same rule — open, finish, ✕ to complete, move on.</p></div>
+</section>
+
+<!-- BOOKS WITH FREE COPIES -->
+<section id="books">
+  <div class="sec-head"><h2>The 15 books — no free full copies found</h2>
+  <p>Checked 8 Dec 2026: <b>no free full legal copy was found for any of these books</b> — a free sample is not a free full copy, and no pirated copies are linked. Books are marked Paid, with the publisher or author page where one was verified, and a free sample only where one is noted. Every book links to its publisher/author page or its Google Books page, found by search on 8 Dec 2026. <button class="small-update" onclick="openLinkEditor()">↻ update links</button></p></div>
+  <div id="bookLinkList" style="display:grid;gap:8px"></div>
+</section>
+
+<!-- INSPIRATIONS -->
+<section id="inspirations">
+  <div class="sec-head"><h2>inspirations</h2>
+  <p>Real PM portfolios from other product managers — personal sites and GitHub repos — grouped by module subject, 3 per module, 36 in total. Every link below was found by search and its page fetched and read on 8 Dec 2026. Steal the structure, not the words: headline outcome, one visual, and proof links on the first screen.</p></div>
+  <div class="inspo-grid" id="inspoGrid"></div>
+  <div class="card note-card"><h3>Where these come from</h3><p>Each card is a named PM’s own personal site or GitHub repo with a case study on that module’s subject, fetched and read on 8 Dec 2026. One honest exception: the Module 6 PM-skills sample is a dated (28 Feb 2026) work sample whose scenario names are fictional characters, not a real PM — the card says so. Course landing pages, template shops and generic “how to build a portfolio” guides were excluded. If a site moves, use <b>↻ update links</b> to paste the new URL.</p></div>
+</section>
+
+<!-- FINAL CHECKLIST -->
+<section id="final">
+  <div class="sec-head"><h2>Final checklist — courses &amp; certificates</h2>
+  <p>Everything to close out the month in one place, in module order, plus the certificate-only group. Tick a course only when you have opened it, finished it, and closed it with ✕. Tick a certificate only when the badge / PDF is saved. Books stay on the reading shelf above, Enoverlab is skipped, and courses removed by the Doc 1 audit are not listed. Flagged rows (Postman, Product School) are shown as flagged — not as available. Where no link is held, the row says “Link not held” rather than guessing one.</p></div>
+  <div class="card" style="padding:18px 20px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:700"><span id="finalCount">0 complete</span><span class="mono" id="finalPct" style="color:var(--amber-ink)">0%</span></div><div class="progress-track" style="margin-top:10px"><i id="finalBar"></i></div></div>
+  <h3 class="group-label">Courses by module — in module order</h3>
+  <div class="final-grid" id="finalCourses"></div>
+  <h3 class="group-label">Certificates & badges — plus the certificate-only group</h3>
+  <div class="final-grid" id="finalCerts"></div>
+  <h3 class="group-label">Interview prep — must complete</h3>
+  <div class="final-grid" id="finalInterview"></div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="sec-head"><h2>Video library — 32 videos: 20 new + roadmap.sh's own 12</h2>
+  <p>32 free videos in total. 20 are new, each verified by opening it on 8 Dec 2026, added where the planner had no video: user research, RICE, roadmapping, strategy and OKRs, PRD writing, stakeholder management, PLG, risk, and the five ByteByteGo system-design videos for Module 12 — 16 are YouTube videos and 4 are video courses/tutorials (LearnTube ×2, ProductLed, Sophia), labelled as such on their cards. The other 12 are roadmap.sh's own YouTube picks, imported individually below and attached to the modules their roadmap.sh nodes belong to — from <a class="course-link" data-link-key="roadmap-sh" href="https://roadmap.sh/product-manager" target="_blank" rel="noopener">roadmap.sh/product-manager ↗</a>, fetched 8 Dec 2026. The two umbrella courses (Product Matinee's 10-lesson playlist and Simplilearn's ~33.5-hour full course) are reference library only — the Simplilearn course alone is longer than this whole plan allows, so dip into chapters, do not watch it end to end. <button class="small-update" onclick="openLinkEditor()">↻ update links</button></p></div>
+  <div class="vidgrid" id="vidGrid"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <div class="sec-head"><h2>Settings &amp; reset</h2>
+  <p>Item states are separate on purpose, so resetting one never wipes the others. <b>Done</b> is the single completion record. <b>Learning</b> means opened or started — it never counts as done. <b>Skip</b> means skipped for now — it returns in your next review. <b>Done</b>, <b>Learning</b>, <b>Skip</b>, link edits and checklist ticks are saved on this device (in this browser) and restored when you reopen the planner.</p></div>
+  <div class="card" style="padding:20px 22px">
+    <h3 style="font-size:1.15rem;margin-bottom:8px">Reset controls</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm" id="resetStatesBtn">Reset Learning / Skip only</button>
+      <button class="btn btn-sm" id="resetLinksBtn">Reset link edits to original</button>
+      <button class="btn btn-sm" id="resetModuleBtn">Reset one module…</button>
+      <select id="resetModuleSel" aria-label="Module to reset" style="padding:9px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:700"></select>
+    </div>
+    <p style="font-size:.88rem;color:var(--ink2);margin:12px 0 0">Timer: 25 minutes work, 5 minutes break, 15-minute long break after 4 blocks — change the mode any time in the Focus timer. Time check: <b id="timeCheck">0 of 150 hours used</b> — days completed × 5 hours, plus today's finished blocks.</p>
+    <p style="font-size:.88rem;color:var(--ink2);margin:8px 0 0">Full progress reset lives in Progress (“Reset this session”) and is separate from the three resets above.</p>
+  </div>
+  <div class="card note-card">
+    <h3>Keep learning — after 7 Jan 2027</h3>
+    <p style="margin-bottom:8px">The plan ends; the map does not. In order:</p>
+    <p>1. <a class="course-link" data-link-key="roadmap-sh" href="https://roadmap.sh/product-manager" target="_blank" rel="noopener">roadmap.sh/product-manager ↗</a> — the full wall chart this reorder came from; work the nodes this plan labelled Optional.<br/>
+    2. The P1/P2 gaps held back from this edit: UX/UI and design thinking, usability testing, pricing and unit economics, SQL/A-B/cohort deep work, AI evals and MCP, privacy and compliance, Shape Up — one lesson each, in that order.<br/>
+    3. Re-run the interview bank monthly, and keep the portfolio's 3 lead case studies current.</p>
+  </div>
+</section>
+
+<!-- COURSE VIEWER MODAL -->
+<div class="modal-overlay" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close and mark complete">✕</button>
+    <div style="font-family:JetBrains Mono,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);font-weight:700" id="modalKicker">Course</div>
+    <h2 id="modalTitle" style="font-size:1.7rem;margin:8px 40px 8px 0"></h2>
+    <p id="modalDesc" style="color:var(--ink2);margin:0 0 14px"></p>
+    <div id="modalLinks" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+    <div style="border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface2)">
+      <strong>Finish here, then close with ✕</strong>
+      <p style="margin:6px 0 0;font-size:.9rem;color:var(--ink2)">Open the course / book / prep in a new tab from the buttons above, work through it, come back to this viewer and tap <b>✕</b> (top-right). That marks it complete everywhere — calendar, modules, Practice and the final checklist. You can also use the button below if you finished without opening the tab.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-amber btn-sm" id="modalMarkDone">Mark complete &amp; close</button><button class="btn btn-sm" id="modalJustClose">Close without marking</button></div>
+      <p style="font-size:.8rem;color:var(--ink3);margin-top:10px">Link dead? <button class="small-update" onclick="openLinkEditor()">↻ update links</button> — paste the new URL and it updates everywhere, saved on this device.</p>
+    </div>
+  </div>
+</div>
+
+<!-- UPDATE LINKS DRAWER -->
+<div class="link-drawer" id="linkDrawer" aria-label="Update links">
+  <div class="wrap" style="padding:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="font-size:1.3rem">Update links</h3><button class="pill-btn" onclick="closeLinkEditor()">Close</button></div>
+    <p style="color:var(--ink2);font-size:.9rem;margin:6px 0 14px">If a course, book or certificate link is dead, paste the new URL here. Changes apply instantly to every link on this page — modules, calendar, books, inspirations, certificates and the final checklist — and are saved on this device, so they are still here when you reopen the planner. Leave a field as-is to keep the current link.</p>
+    <div id="linkEditorList"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-amber btn-sm" onclick="saveLinkEdits()">Save link updates</button><button class="btn btn-sm" onclick="resetLinkEdits()">Reset to original links</button><button class="btn btn-sm" onclick="closeLinkEditor()">Done</button></div>
+  </div>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  Product Management Study Planner · Built from six source roadmaps (the master roadmap governs) · Free for personal use, released on GitHub under the MIT Licence · Works fully offline — no account, no sync.
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ DATA — from the six source files (Doc 1 governs) ============ */
+var MODULES=[
+{n:1,t:"What a PM actually is",days:"Days 1–3",hrs:"~12 hrs",lvl:"Beginner",topics:"Outcomes over output · business / tech / UX intersection · Cagan's three non-negotiables: direct access to users, engineers, stakeholders · what a PM is not (project manager, designer, CEO, feature requestor) · product lifecycle stages: introduction, growth, maturity, decline",free:"Pendo PM Basics certification (free, ~4 hrs) + Product Compass, “What is Product Management”",paid:"IBM Product Manager Professional Certificate (Coursera — free via financial aid)",fey:"Explain what a product manager does to a shop owner who thinks a PM is the person who manages projects and timelines.",proj:"pm-foundations-teardown",projD:"A product teardown of a product you use daily: company overview, user research insights, strategy and UX evaluation, growth and metrics analysis — the crash course's minimum-viable artifact 1.",p0:"From roadmap.sh: the lifecycle stages and the PM vs project manager vs product owner comparison are named lesson blocks here, not footnotes."},
+{n:2,t:"Product discovery",days:"Days 4–6",hrs:"~13 hrs",lvl:"Beginner",topics:"Jobs to be done · opportunity solution tree · Mom Test rules (talk about their life, ask about specifics in the past, talk less) · assumption mapping · continuous discovery: 2–3 customers a week, conclusions only after 5+ interviews · SCAMPER (7 prompts that twist an existing idea) · TRIZ (fix a clash between two things you both want) · problem framing before solutioning · idea generation: mind mapping, brainwriting, brainstorming",free:"Pendo Discovery certification (free) + Torres, Continuous Discovery Habits ch. 1–4",paid:"Product Compass discovery masterclass",fey:"Explain an opportunity solution tree to a friend: why do we map opportunities before jumping to solutions?",proj:"pm-discovery-interviews",projD:"Three user interviews on Moniepoint agent banking using the Torres framework, synthesised into an opportunity solution tree — one visual, five-interview rule noted honestly.",p0:"P0 lesson — SCAMPER & TRIZ + problem framing: one worked Moniepoint example for each tool. Frame the problem first — who hurts, what is the evidence, what are the constraints — before any solution is allowed."},
+{n:3,t:"Product strategy",days:"Days 7–8",hrs:"~11 hrs",lvl:"Intermediate",topics:"Porter's five forces · blue ocean · crossing the chasm & beachhead · 7 Powers · Rumelt's strategy kernel (diagnosis, guiding policy, coherent actions) · Sean Ellis PMF test: 40%+ “very disappointed” means fit",free:"Product Compass vision, strategy & objectives masterclass materials (free articles)",paid:"Product School PDC — reported closed Apr–May 2026 (unsettled), no direct URL found; Obviously Awesome (Dunford) is the one full book read in this stretch (paid — no free full legal copy found)",fey:"Explain Rumelt's strategy kernel to a founder: what makes a strategy good, and what makes it just a list of goals?",proj:"pm-competitive-analysis",projD:"Roadmap artifact 3: Moniepoint vs OPay vs PalmPay — SWOT, feature matrix, USSD fallback, NIP rails context, and a GTM plan that follows from the analysis.",p0:"Moved up from 7th to 3rd, roadmap.sh order: strategy is deciding where you are going, before prioritisation chooses the roads. Early PRD path starts here — after this module, open a PRD draft from discovery + strategy (Days 9–12) and iterate it through Modules 4–7; Module 8 finalises it."},
+{n:4,t:"Prioritisation",days:"Days 9–10",hrs:"~10 hrs",lvl:"Intermediate",topics:"RICE (reach × impact × confidence ÷ effort) · ICE · MoSCoW · Kano · value vs effort 2×2 · OST-based prioritisation · how to say no with data",free:"Product School PSC micro-certificate — reported closed Apr–May 2026 (unsettled) and no direct PSC URL was found; do not rely on it as available",paid:"IBM PM prioritisation modules (via financial aid)",fey:"Explain RICE scoring to a developer who wants to know why their favourite feature lost. Keep every term plain.",proj:"pm-rice-matrix",projD:"Roadmap artifact 2: a RICE matrix for 5 Moniepoint feature candidates — scores, engineering trade-offs, a visual chart, and written rejection reasoning for what lost.",p0:"PRD early-draft window: draft your PRD from discovery + strategy alongside this module — do not wait for Module 8 to start writing it."},
+{n:5,t:"Product roadmaps",days:"Days 11–12",hrs:"~10 hrs",lvl:"Intermediate",topics:"Outcome-based roadmaps, not feature lists · Now / Next / Later · quarterly themes · annual view · example outcome: lift 7-day activation from 34% to 55% by end of Q3 · communicating the roadmap",free:"Product Compass roadmap and North Star framework articles (free)",paid:"— none needed for this module",fey:"Explain why a roadmap should promise outcomes instead of features, to a stakeholder who keeps asking for delivery dates.",proj:"pm-outcome-roadmap",projD:"A Now / Next / Later roadmap for Moniepoint agent banking where every row is an outcome with a metric — plus the North Star metric and why it earned that place.",p0:"North Star lesson (new, fixes the metrics clash): roadmaps now come before the metrics module, so this short lesson teaches the North Star metric and AARRR basics — just the numbers an outcome roadmap needs. Module 7 then teaches metrics in full."},
+{n:6,t:"Agile & sprint execution",days:"Days 13–14",hrs:"~11 hrs",lvl:"Intermediate",topics:"Sprint planning (2-weekly) · daily standup (15 min) · review & retro · weekly backlog refinement · user story formula + INVEST · job stories · dual-track agile: never send unvalidated work into delivery · release strategies: feature toggles, phased rollouts, dark launches",free:"Scrum Fundamentals Certified (free, ~2 hrs) + Jira Fundamentals badge (free, ~2 hrs)",paid:"Treford Technical PM Fundamentals now shows FREE in the Treford library (Doc 1 said paid); the paid Treford option is the Technical PM Stack at ₦50,000",fey:"Explain dual-track agile to a new engineer: why does discovery run beside delivery instead of before it?",proj:"pm-sprint-kit",projD:"A worked sprint kit for the anchor product: backlog with INVEST-checked user stories, acceptance criteria, definition of done, and a sprint plan an engineer could actually pick up.",p0:"P0 lessons — user stories & job stories in depth, and release strategies (feature toggles, phased rollouts, dark launches). Release strategies live here, in delivery, not in Module 12 scaling: they are how a sprint ships safely."},
+{n:7,t:"Metrics & analytics",days:"Days 15–17",hrs:"~14 hrs",lvl:"Intermediate",topics:"AARRR · LTV:CAC healthy at 3:1, below 1:1 existential · DAU/MAU above 20% good, 50% exceptional · NRR above 100% · A/B testing: hypothesis, sample size, p < 0.05, run 2+ full weeks, guardrail metrics, ship / iterate / kill · cohort analysis · feedback loops",free:"SQLBolt lessons 1–20 (free) + Amplitude Academy (free)",paid:"— none needed; Udacity A/B Testing (ud257) is free",fey:"Explain AARRR to a small-business owner using their own shop as the example — no funnel jargon survives.",proj:"pm-metrics-dashboard",projD:"Roadmap artifact 4 lives here too: an Amplitude-style dashboard mockup with North Star and AARRR views, SQL-derived insight, plus a full A/B test design — hypothesis, guardrails, sample size, rollback criteria.",p0:"P0 — metrics dictionary: plain one-line definitions for DAU, MAU, LTV, CAC, NRR, churn, conversion, retention and North Star, kept with this module so you can look a term up mid-lesson instead of guessing it. This module deepens the North Star lesson you met in Module 5."},
+{n:8,t:"Stakeholder management & PRD writing",days:"Days 18–20",hrs:"~14 hrs",lvl:"Intermediate",topics:"PRD structure: problem + evidence, goals & success metrics, user stories with acceptance criteria, scope in/out, requirements, open questions, dependencies, phases · stakeholder mapping: power × interest grid — who to inform, consult, co-decide · difficult conversations · influencing without authority · remote stakeholders · Amazon 6-pager · pre-reads 24–48 hrs before meetings",free:"IBM PM module 4 materials (via financial aid) + Cole Mercer modules 1–5 concepts",paid:"Cole Mercer Udemy course (buy on sale)",fey:"Explain influence without authority to a junior PM who just had a roadmap item rejected by engineering.",proj:"pm-anchor-prd",projD:"Roadmap artifact 1 — the flagship: a 4–6 page PRD for Moniepoint agent banking with problem + evidence, 3 personas, requirements, out-of-scope, metrics, an architecture diagram, an API integration spec — and the famous messy pivot section: what changed, and why.",p0:"P0 — stakeholder mapping lesson: build the power × interest grid for the anchor product before the PRD review meeting. Formal PRD timing: the artifact is finalised here, Days 18–20 — but it is the final version of the early draft you opened after Module 3, not a cold start."},
+{n:9,t:"AI product management",days:"Days 21–23",hrs:"~15 hrs",lvl:"Advanced",topics:"Hallucination mitigation in 5 layers: RAG grounding, confidence scoring, source attribution, human-in-the-loop for irreversible actions, feedback loops · data flywheel · responsible AI · inference cost as a pricing constraint · accuracy vs latency",free:"Hugging Face Agents Course (free, certificates free) + Google Intro to Responsible AI (free, 30 min)",paid:"IBM AI PM Professional Certificate (Coursera — free via financial aid) · Product Compass LLM Practitioner",fey:"Explain the five layers of hallucination mitigation to a support lead who wants to put a chatbot in front of customers tomorrow.",proj:"pm-ai-framing-memo",projD:"Roadmap artifact 5: an AI problem framing memo — why AI vs rules, what breaks if the AI is removed, constraints, good-enough accuracy, failure modes — plus a working agent deployed to Hugging Face Spaces.",p0:""},
+{n:10,t:"Product-led growth",days:"Days 24–25",hrs:"~10 hrs",lvl:"Advanced",topics:"PLG flywheel: new user → activation → habit → expansion → referral → more new users · time-to-value under 5 min (consumer) / 24 hrs (B2B) · PQL · K-factor above 1 is viral · NRR above 120% is exceptional PLG",free:"Pendo PLG certification (free)",paid:"Product Compass PLG 101",fey:"Explain time-to-value to a founder whose signup flow has eleven steps before the user sees anything useful.",proj:"pm-plg-flywheel",projD:"A PLG teardown and flywheel plan for a real product: activation audit against the 5-minute TTV bar, PQL definition, and one referral loop designed end to end.",p0:""},
+{n:11,t:"Risk management",days:"Days 26–27",hrs:"~9 hrs",lvl:"Advanced",topics:"Identify → qualitative assessment (likelihood × impact) → risk register → mitigation → contingency → monitoring via sprints & OKR reviews · technical, market, adoption, regulatory risk (GDPR & NDPR named)",free:"Product Compass risk materials + roadmap.sh risk section (free)",paid:"— none needed for this module",fey:"Explain a risk register to a project sponsor who thinks listing risks is being negative about the project.",proj:"pm-risk-register",projD:"A living risk register for the anchor product: scored risks, mitigations, contingency triggers, and an NDPR/GDPR regulatory section a Nigerian fintech PM would actually need.",p0:""},
+{n:12,t:"Scaling & advanced topics",days:"Days 28–30",hrs:"~11 hrs",lvl:"Advanced",topics:"Growth strategies: viral, paid, SEO/content, partnerships, internationalisation · platform thinking & network effects · portfolio management · ML in products (recommendations, ranking, fraud, personalisation) — PMs define success metrics, not the maths · localisation is more than language",free:"ByteByteGo system design videos (free, YouTube) + Hugging Face bonus unit 2: observability & evaluation",paid:"IBM RAG & Agentic AI Professional Certificate (Coursera — paid via subscription, audit-free option stated in its FAQ; link verified by opening it on 8 Dec 2026)",fey:"Explain network effects to a marketplace seller: why does the platform get more valuable as more sellers join — and when does it not?",proj:"pm-model-decision-brief",projD:"Roadmap artifact 6: a model decision brief — build, buy or API, alternatives, trade-offs, failure mode analysis, rollback plan — plus your interview-sprint portfolio polish: 3 best case studies leading the GitHub profile.",p0:""}
+];
+var WEEKS=[
+{t:"Week 1 · Foundations & strategy",d:"9 – 15 DEC",mods:[0,1,2],desc:"What a PM is, discovery, strategy — strategy now 3rd, in roadmap.sh order. First teardown published; the early PRD draft opens after Module 3."},
+{t:"Week 2 · Choose, map, deliver",d:"16 – 22 DEC",mods:[3,4,5],desc:"Prioritisation, roadmaps with the North Star lesson, Agile with user stories and release strategies. RICE matrix and sprint kit live."},
+{t:"Week 3 · Measure, align, build AI",d:"23 – 29 DEC",mods:[6,7,8],desc:"Metrics and the metrics dictionary, stakeholder mapping, the flagship PRD finalised from its early draft, AI PM begins."},
+{t:"Week 4 · AI, growth & proof",d:"30 DEC – 7 JAN",mods:[9,10,11],desc:"PLG, risk, scaling — then the interview sprint and portfolio polish for recruiters."}];
+var DAYMOD=[]; MODULES.forEach(function(m,mi){var parts=m.days.replace("Days ","").split("–");var a=parseInt(parts[0],10),b=parseInt(parts[1],10);for(var d=a;d<=b;d++)DAYMOD[d]=mi;});
+var BLOCKS=[
+{t:"Learn",mins:90,tag:"Retrieval first",tagc:"",desc:"Open with 10 minutes recalling yesterday from memory, then study today's module. Notes closed for the last 15 minutes — write what you remember."},
+{t:"Feynman teach-back",mins:45,tag:"Feynman technique",tagc:"amber",desc:"Use the Feynman Lab below. Say it out loud in plain words; log every stumble and jargon word, then re-learn just those spots."},
+{t:"Practice",mins:60,tag:"Interleaving",tagc:"",desc:"Quiz + flashcards due today, mixed with one set from an earlier module. Weak cards repeat first."},
+{t:"Portfolio build",mins:60,tag:"Dual coding",tagc:"amber",desc:"Build today's slice of the module's GitHub artifact. Every build ships one visual: a tree, chart, diagram or mockup."},
+{t:"Review & plan",mins:45,tag:"Spaced repetition",tagc:"",desc:"Clear reviews that fell due, update confidence ratings, and write tomorrow's first block before you stop."}];
+var CARDS=[
+{q:"What are Cagan's three non-negotiables for a PM?",a:"Direct access to users, to engineers, and to stakeholders. Without all three, you are relaying messages, not managing a product.",m:1},
+{q:"State the RICE formula.",a:"RICE = (Reach × Impact × Confidence) ÷ Effort. Reach is users per period, confidence is how sure you are, effort is person-months.",m:4},
+{q:"What are the three Mom Test rules?",a:"Talk about their life, not your idea. Ask about specifics in the past, not hypotheticals about the future. Talk less, listen more.",m:2},
+{q:"What LTV:CAC ratio is healthy — and what is existential?",a:"3:1 or better is healthy. Below 1:1 is existential: you spend more acquiring a customer than they will ever pay you.",m:7},
+{q:"What is dual-track agile?",a:"Discovery and delivery run in parallel tracks. Discovery validates what is worth building; unvalidated work never enters delivery.",m:6},
+{q:"Sean Ellis PMF test: what score means product-market fit?",a:"40% or more of users saying they would be “very disappointed” without the product.",m:3},
+{q:"Name the five layers of hallucination mitigation.",a:"RAG grounding, confidence scoring, source attribution, human-in-the-loop for irreversible actions, and feedback loops.",m:9},
+{q:"What is Rumelt's strategy kernel?",a:"Three parts: a diagnosis of the challenge, a guiding policy for dealing with it, and a set of coherent actions that carry the policy out.",m:3},
+{q:"What does an NRR above 100% mean?",a:"Net revenue retention above 100%: expansion revenue from existing customers exceeds what you lose to churn and downgrades — the base grows on its own.",m:7},
+{q:"What belongs in a PRD before any solution detail?",a:"The problem, with evidence. Then goals and success metrics, user stories with acceptance criteria, scope in and out, requirements, open questions, dependencies.",m:8},
+{q:"Time-to-value bars in PLG?",a:"Under 5 minutes for consumer products, under 24 hours for B2B. Slower than that, activation leaks.",m:10},
+{q:"What is the risk management loop?",a:"Identify risks → assess qualitatively (likelihood × impact) → keep a risk register → mitigate → plan contingencies → monitor through sprints and OKR reviews.",m:11}];
+var QUIZ=[
+{q:"A feature scores Reach 2,000, Impact 2, Confidence 80%, Effort 4 person-months. Its RICE score is…",opts:["800","1,600","3,200","400"],ans:0,m:4},
+{q:"DAU/MAU comes in at 55%. How does your roadmap read that?",opts:["Weak — users barely return","Good, not great","Exceptional stickiness","A vanity metric, ignore it"],ans:2,m:7},
+{q:"In an A/B test, when can you call a result?",opts:["After 3 days if it looks positive","Once p < 0.05, after 2+ full weeks, with guardrails checked","As soon as the treatment is ahead","After 100 users, always"],ans:1,m:7},
+{q:"Which interview question breaks the Mom Test?",opts:["“Tell me about the last time you paid an agent.”","“Walk me through how you reconcile at night.”","“Would you use an app that tracks your commissions?”","“What did that cost you last month?”"],ans:2,m:2},
+{q:"K-factor is 1.3. That means…",opts:["Churn is 30%","Each user brings 1.3 more users — viral growth","CAC is 30% too high","Retention is capped at 30%"],ans:1,m:10},
+{q:"A user story is INVEST-checked. The “I” stands for…",opts:["Impactful","Independent","Integrated","Iterative"],ans:1,m:6}];
+var CERTS=[
+{g:"Free first — the plan",items:[
+{t:"Pendo PM Basics certification",d:"Free · ~4 hrs · Week 1 opener — vocabulary and PM foundations.",free:1},
+{t:"Pendo Discovery certification",d:"Free · Week 1–2 — pairs with Module 2.",free:1},
+{t:"Postman API Fundamentals Student Expert — REPORTED DISCONTINUED 23 Mar 2026",d:"Do not plan on this as available: a Nov 2026 report says Postman shut down the Student Program and removed the course; not confirmed on an official Postman page. Check Postman Academy before relying on it.",free:0},
+{t:"Jira Fundamentals badge",d:"Free · ~2 hrs · Week 2 — delivery tooling basics.",free:1},
+{t:"Scrum Fundamentals Certified (SFC)",d:"Free · ~2 hrs · Week 2 — agile foundations for Module 6.",free:1},
+{t:"Product School PDC + PSC micro-certificates — REPORTED CLOSED Apr–May 2026",d:"Status unsettled: one Oct 2026 source says Product School closed its free micro-certifications; other sources still call them free. No direct PDC or PSC URL was found — do not rely on these as available.",free:0},
+{t:"Product School PEC micro-certificate — closure reported, unsettled",d:"Teachable page found (productschool.teachable.com/p/pec) but not opened; reported closed Apr–May 2026 by one source. Check the page before planning on it.",free:0},
+{t:"Pendo Product Analytics certification",d:"Free · Week 2–3 — backs the dashboard artifact.",free:1},
+{t:"Pendo PLG certification",d:"Free · Week 4 — pairs with Module 10.",free:1},
+{t:"Pendo — Becoming an AI-native Product Manager (renamed from AI for PM)",d:"Free · ~1 hr · Week 4 — AI in the PM workflow, verifiable badge.",free:1},
+{t:"Google Intro to Responsible AI",d:"Free · 30 min · Week 4 — responsible AI basics.",free:1},
+{t:"Hugging Face Agents — Certificate of Fundamentals",d:"Free · on passing the Unit 1 quiz · Week 4 AI track.",free:1},
+{t:"Hugging Face Agents — Certificate of Completion",d:"Free · GAIA project scoring 30%+ · the capstone of the AI track.",free:1},
+{t:"IBM PM Professional Certificate (financial aid)",d:"Coursera · apply for aid in Week 1 (processing up to ~14 days), study through the month.",free:1},
+{t:"IBM AI PM Professional Certificate (financial aid)",d:"Coursera · aid applied for in Week 1, certificate work runs in Week 4.",free:1},
+{t:"Treford Technical PM Fundamentals + APIs for PMs — NOW FREE",d:"Free in the Treford library (Doc 1 said paid — that has changed). The Technical PM Stack (₦50,000) and API Fundamentals (₦20,000) remain paid Treford options.",free:1},
+{t:"Udacity A/B Testing (ud257)",d:"Free · the experimentation deep-dive behind Module 7.",free:1}]},
+{g:"Optional paid — only if you choose them",items:[
+
+{t:"Cole Mercer — Product Management course (Udemy)",d:"Paid, buy on sale · modules 1–5 feed Weeks 1–2.",free:0},
+
+{t:"Product Compass LLM Practitioner + AI Agents Certified",d:"Paid · AI specialisation beyond the free Hugging Face track.",free:0},
+{t:"Master the PM Interview (Udemy)",d:"Paid, buy on sale · Week 4 interview sprint companion.",free:0},
+{t:"DeepLearning.AI Generative AI for Everyone",d:"Free to audit · certificate is the paid option.",free:0}]}];
+var BOOKS=["Inspired — Cagan","The Lean Startup — Ries","Escaping the Build Trap — Perri","Continuous Discovery Habits — Torres","The Mom Test — Fitzpatrick","The Lean Product Playbook — Olsen","Hooked — Eyal","Product Management in Practice — LeMay","Crossing the Chasm — Moore","Cracking the PM Interview — McDowell & Bavaro","Empowered — Cagan","Good Strategy Bad Strategy — Rumelt","7 Powers — Helmer","Lean Analytics — Croll & Yoskovitz","Measure What Matters — Doerr"];
+var JARGON=["synergy","leverage","utilize","paradigm","ecosystem","disrupt","bandwidth","circle back","touchpoint","holistic","streamline","scalable solution","best practice","deep dive","low-hanging","move the needle","game changer","robust","seamless","cutting-edge","world-class","stakeholder alignment","deliverables","optimise the funnel","north star metric","value proposition"];
+
+/* ============ STATE (this session) ============ */
+var state={day:1,doneBlocks:{},doneDays:{},conf:{},certs:{},port:{},cardIdx:0,cardDue:{},focusBlocks:0,completedCourses:{},completedPractice:{},completedBooks:{},finalCerts:{},finalCheck:{},linkOverrides:{},practiceModule:0,learning:{},skipped:{}};
+CARDS.forEach(function(c,i){state.cardDue[i]=1;});
+/* ============ PERSISTENCE — one saved record on this device ============ */
+var LS_KEY="pmsp-state-v1";
+function saveState(){ try{ localStorage.setItem(LS_KEY,JSON.stringify({doneBlocks:state.doneBlocks,conf:state.conf,certs:state.certs,port:state.port,completedCourses:state.completedCourses,completedPractice:state.completedPractice,completedBooks:state.completedBooks,finalCheck:state.finalCheck,linkOverrides:state.linkOverrides,learning:state.learning,skipped:state.skipped,focusBlocks:state.focusBlocks,cardDue:state.cardDue})); }catch(e){} }
+function loadState(){ try{ var raw=localStorage.getItem(LS_KEY); if(!raw)return; var sv=JSON.parse(raw); ["doneBlocks","conf","certs","port","completedCourses","completedPractice","completedBooks","finalCheck","linkOverrides","learning","skipped","cardDue"].forEach(function(k){ if(sv[k])state[k]=sv[k]; }); if(typeof sv.focusBlocks==="number")state.focusBlocks=sv.focusBlocks; }catch(e){} }
+loadState();
+
+/* ============ HELPERS ============ */
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
+function fmtDate(d){var dt=new Date(2026,11,8+d);return dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});}
+
+/* ============ TODAY ============ */
+function renderDaySelect(){
+  var sel=$("daySelect");sel.innerHTML="";
+  for(var d=1;d<=30;d++){var o=document.createElement("option");o.value=d;o.textContent="Day "+d+" · "+fmtDate(d)+" · Module "+(DAYMOD[d]+1);sel.appendChild(o);}
+  sel.value=state.day;
+}
+function renderToday(){
+  var d=state.day,mi=DAYMOD[d],m=MODULES[mi];
+  $("daySelect").value=d;
+  $("dayFocus").innerHTML="Day "+d+" focus: <b>Module "+m.n+" — "+m.t+"</b> ("+m.hrs+" across its days). Anchor: Moniepoint agent banking.";
+  var list=$("blockList");list.innerHTML="";
+  BLOCKS.forEach(function(b,bi){
+    var key=d+"-"+bi,done=!!state.doneBlocks[key];
+    var row=document.createElement("div");row.className="block"+(done?" is-done":"");
+    row.innerHTML='<div class="time">'+b.mins+' min</div><div><h3>'+b.t+'</h3><p>'+b.desc+'</p><span class="tag '+b.tagc+'">'+b.tag+'</span><span class="tag">Module '+m.n+'</span></div>';
+    var btn=document.createElement("button");btn.className="donebtn";btn.textContent=done?"Done ✓":"Mark done";
+    btn.setAttribute("aria-pressed",done?"true":"false");
+    btn.addEventListener("click",function(){state.doneBlocks[key]=!state.doneBlocks[key];renderToday();renderProgress();});
+    row.appendChild(btn);list.appendChild(row);
+  });
+  var wasDayDone=!!state.doneDays[d];
+  for(var ad=1;ad<=30;ad++){ if(BLOCKS.every(function(b,bi){return state.doneBlocks[ad+"-"+bi];})) state.doneDays[ad]=true; else delete state.doneDays[ad]; }
+  var doneCount=BLOCKS.filter(function(b,bi){return state.doneBlocks[d+"-"+bi];}).length;
+  $("dayRing").style.strokeDashoffset=(464.96*(1-doneCount/5)).toFixed(1);
+  $("dayRingTxt").textContent=doneCount+" / 5";
+  if(doneCount===5&&!wasDayDone){toast("Day "+d+" complete — that's 5 hours banked. 🎉");}
+  if(doneCount<5)delete state.doneDays[d];
+  renderStrip();renderDayGrid();renderWeeks(); if(typeof renderMap==="function")renderMap(); if(typeof updateTimeCheck==="function")updateTimeCheck(); if(typeof renderMonthCal==="function")renderMonthCal();
+}
+function renderStrip(){
+  var s=$("dayStrip");s.innerHTML="";
+  for(var d=1;d<=30;d++){var i=document.createElement("i");if(state.doneDays[d])i.className="done";if(d===state.day)i.className+=" today";s.appendChild(i);}
+}
+function renderDayGrid(){
+  var g=$("dayGrid");g.innerHTML="";
+  for(var d=1;d<=30;d++){
+    var b=document.createElement("button");b.className="daycell"+(state.doneDays[d]?" done":"")+(d===state.day?" sel":"");
+    b.innerHTML="<b>"+d+"</b><span>"+fmtDate(d).split(" ")[0]+" · M"+(DAYMOD[d]+1)+"</span>";
+    (function(dd){b.addEventListener("click",function(){state.day=dd;renderToday();document.getElementById("today").scrollIntoView({behavior:"smooth"});});})(d);
+    g.appendChild(b);
+  }
+}
+function renderWeeks(){
+  var w=$("weekCards");w.innerHTML="";
+  WEEKS.forEach(function(wk,wi){
+    var days=[];for(var d=wi*7+1;d<=Math.min(wi*7+7,30);d++)days.push(d);
+    if(wi===3)days=[22,23,24,25,26,27,28,29,30];
+    var done=days.filter(function(d){return state.doneDays[d];}).length;
+    var card=document.createElement("div");card.className="card week reveal in";
+    card.innerHTML="<div class='wk-dates'>"+wk.d+"</div><h3>"+wk.t+"</h3><p>"+wk.desc+"</p><div class='wk-bar'><i style='width:"+Math.round(done/days.length*100)+"%'></i></div><p style='margin-top:8px;font-size:.8rem'>"+done+" of "+days.length+" days done</p>";
+    w.appendChild(card);
+  });
+}
+
+/* ============ MODULES ============ */
+function renderModules(){
+  var g=$("modGrid");g.innerHTML="";
+  MODULES.forEach(function(m,mi){
+    var card=document.createElement("article");card.className="card mod reveal";
+    card.innerHTML="<div class='num'>MODULE "+m.n+" · "+m.days.toUpperCase()+" · "+m.hrs+"</div><h3>"+m.t+"</h3><p>"+m.topics+"</p>"+
+    "<details><summary>Sources, Feynman prompt &amp; portfolio build</summary><div class='inside'>"+
+    "<p><span class='corechip'>CORE</span><span class='src-free'>FREE FIRST</span> — "+m.free+"</p>"+
+    "<p><span class='optchip'>OPTIONAL</span><span class='src-paid'>PAID OPTION</span> — "+m.paid+"</p>"+
+    "<p><b>Feynman prompt:</b> "+m.fey+"</p>"+
+    "<p><b>GitHub build:</b> <span class='mono' style='font-size:.82rem'>github.com/&lt;you&gt;/"+m.proj+"</span><br/>"+m.projD+"</p>"+
+    "</div></details>";
+    if(m.p0){var p0=document.createElement("div");p0.className="p0box";p0.innerHTML="<b>New in this edit:</b> "+m.p0;card.appendChild(p0);}
+    var vids=VIDEOS.filter(function(v){return v.mod===m.n;});
+    if(vids.length){var vp=document.createElement("p");vp.style.cssText="font-size:.85rem;margin:0 0 10px";vp.innerHTML="<b>Watch:</b> "+vids.map(function(v){var gi=VIDEOS.indexOf(v);return "<a class='course-link' data-link-key='vid-"+gi+"' href='"+v.url+"' target='_blank' rel='noopener'>"+v.t.split(" — ")[0]+" ↗</a> <span class='corechip'>"+(v.core?"CORE":"OPTIONAL")+"</span>";}).join(" · ");card.appendChild(vp);}
+    var srow=document.createElement("div");srow.className="statebtns";
+    [["learning","Learning"],["skipped","Skip for now"],["done","Done ✓"]].forEach(function(st){
+      var sb=document.createElement("button");sb.textContent=st[1];
+      var cur=itemState(mi);
+      if(cur===st[0])sb.className=st[0]==="learning"?"on-learn":st[0]==="skipped"?"on-skip":"on-done";
+      sb.addEventListener("click",function(){ setItemState(mi, cur===st[0]?"todo":st[0]); toast("Module "+m.n+" state: "+(cur===st[0]?"not started":st[1])+". Learning and Skip never count as done."); });
+      srow.appendChild(sb);
+    });
+    card.appendChild(srow);
+    var row=document.createElement("div");row.className="confrow";
+    row.innerHTML="<span>Confidence</span>";
+    [["r","Shaky"],["a","Getting there"],["g","Solid"]].forEach(function(cf){
+      var b=document.createElement("button");b.className="confbtn"+(state.conf[mi]===cf[0]?" on-"+cf[0]:"");b.textContent=cf[1];
+      b.addEventListener("click",function(){state.conf[mi]=state.conf[mi]===cf[0]?null:cf[0];renderModules();renderModulesExtra();renderProgress();if(state.conf[mi]==="r")toast("Module "+m.n+" flagged shaky — it joins your review queue.");});
+      row.appendChild(b);
+    });
+    card.appendChild(row);g.appendChild(card);
+  });
+  observeReveals();
+}
+
+/* ============ FEYNMAN ============ */
+function renderFeynman(){
+  var sel=$("feyModule");sel.innerHTML="";
+  MODULES.forEach(function(m,mi){var o=document.createElement("option");o.value=mi;o.textContent="Module "+m.n+" — "+m.t;sel.appendChild(o);});
+  sel.addEventListener("change",function(){$("feyPrompt").innerHTML="<b>Teach this:</b> "+MODULES[+sel.value].fey;$("feyResult").classList.remove("show");});
+  $("feyPrompt").innerHTML="<b>Teach this:</b> "+MODULES[0].fey;
+  $("feyCheck").addEventListener("click",function(){
+    var txt=$("feyText").value.trim();
+    var res=$("feyResult");
+    if(txt.length<40){res.classList.add("show");res.innerHTML="<b>Too short to judge.</b> A real teach-back needs at least a few full sentences — say it the way you would out loud.";return;}
+    var words=txt.split(/\s+/).length;
+    var sentences=txt.split(/[.!?]+/).filter(function(s){return s.trim().length>0;});
+    var avgLen=sentences.length?Math.round(words/sentences.length):words;
+    var low=txt.toLowerCase(),hits=[];
+    JARGON.forEach(function(j){if(low.indexOf(j)>-1)hits.push(j);});
+    var score=100;
+    score-=hits.length*9;
+    if(avgLen>22)score-=Math.min(25,(avgLen-22)*2);
+    if(words<60)score-=15;
+    if(score<5)score=5;if(score>100)score=100;
+    var verdict=score>=80?"Clear enough to teach. This one is close to solid — mark your confidence up.":score>=55?"Mostly clear. Work the flagged spots below, then say it again — the second pass is where Feynman pays off.":"The gaps are showing — which is the technique working. Re-learn the flagged spots from the lesson, then re-teach from scratch.";
+    var h="<b>Clarity score: "+score+" / 100</b><div class='scorebar'><i style='width:"+score+"%'></i></div>";
+    h+="<p style='margin:6px 0'>"+words+" words · "+sentences.length+" sentences · ~"+avgLen+" words per sentence (under 20 reads as plain language).</p>";
+    if(hits.length)h+="<p style='margin:6px 0'>Jargon to replace with plain words:<br/>"+hits.map(function(j){return "<span class='jargon'>"+j+"</span>";}).join("")+"</p>";
+    else h+="<p style='margin:6px 0'>No jargon from the watch-list found. Good sign.</p>";
+    h+="<p style='margin:6px 0'><b>"+verdict+"</b></p>";
+    h+="<p style='margin:6px 0;color:var(--ink2)'>Stumble log: anywhere you paused or reached for a fancy word while writing is a gap — note it, re-learn that one spot, and teach again tomorrow. It is already in tomorrow's Review block.</p>";
+    res.innerHTML=h;res.classList.add("show");
+  });
+  $("feyClear").addEventListener("click",function(){$("feyText").value="";$("feyResult").classList.remove("show");});
+}
+
+/* ============ FLASHCARDS ============ */
+function cardList(){
+  var list=CARDS.map(function(c,i){return i;});
+  if(typeof state.practiceModule==="number"){var f=list.filter(function(i){return CARDS[i].m===state.practiceModule+1;});if(f.length)list=f;}
+  return list;
+}
+function renderCard(){
+  var c=CARDS[state.cardIdx];
+  $("flashQ").textContent=c.q;$("flashA").textContent=c.a;$("flashTag").textContent="Module "+c.m;
+  $("flashCard").classList.remove("flipped");
+  var list=cardList();var pos=list.indexOf(state.cardIdx);
+  $("deckPos").textContent="\u00b7 Module "+c.m+" deck \u00b7 card "+(pos+1)+" of "+list.length;
+  updateSrsStatus();
+}
+function updateSrsStatus(){
+  var dueToday=CARDS.filter(function(c,i){return state.cardDue[i]<=state.day;}).length;
+  var later=CARDS.length-dueToday;
+  $("srsStatus").innerHTML="<b>"+dueToday+" card"+(dueToday===1?"":"s")+" due</b> by Day "+state.day+" · "+later+" scheduled ahead. Intervals: Again → tomorrow, Good → +3 days, Easy → +7 days, then +14 once a card is Easy twice.";
+}
+function gradeCard(add){
+  var i=state.cardIdx;
+  state.cardDue[i]=Math.min(30,state.day+add);
+  var list=cardList();var pos=list.indexOf(i);state.cardIdx=list[(pos+1)%list.length];
+  renderCard();renderProgress();
+}
+function initCards(){
+  $("flashCard").addEventListener("click",function(){this.classList.toggle("flipped");});
+  $("srsAgain").addEventListener("click",function(){gradeCard(1);toast("Scheduled again for tomorrow — that's the spacing working.");});
+  $("srsGood").addEventListener("click",function(){gradeCard(3);});
+  $("srsEasy").addEventListener("click",function(){gradeCard(7);});
+  renderCard();
+}
+
+/* ============ QUIZ ============ */
+var QUIZ_SET=QUIZ;
+function renderQuiz(mi){
+  var box=$("quizBox"); if(!box) return;
+  var set=(typeof mi==="number")?QUIZ.filter(function(q){return q.m===mi+1;}):QUIZ.slice();
+  var fallback=false;
+  if(typeof mi==="number"&&!set.length){set=QUIZ.slice();fallback=true;}
+  QUIZ_SET=set;
+  var intro=box.previousElementSibling;
+  if(intro&&intro.tagName==="P"){intro.textContent=fallback?("No questions banked for Module "+(mi+1)+" yet \u2014 showing the full mixed set instead. That mixing is interleaving, and it still counts."):(((typeof mi==="number")?("Module "+(mi+1)+" questions only. "):"")+set.length+" question"+(set.length===1?"":"s")+" \u2014 answer from memory first; that effort is the learning.");}
+  box.innerHTML=""; $("quizScore").textContent="";
+  set.forEach(function(q,qi){
+    var div=document.createElement("div");div.className="quiz-q";
+    var h="<h4>"+(qi+1)+". "+q.q+"</h4>";
+    q.opts.forEach(function(o,oi){h+="<label><input type='radio' name='q"+qi+"' value='"+oi+"'/> "+o+"</label>";});
+    div.innerHTML=h;box.appendChild(div);
+  });
+  var qc=$("quizCheck"); var nqc=qc.cloneNode(true); qc.parentNode.replaceChild(nqc,qc);
+  nqc.addEventListener("click",function(){
+    var score=0,answered=0;
+    QUIZ_SET.forEach(function(q,qi){
+      var sel=document.querySelector("input[name='q"+qi+"']:checked");
+      var labels=document.querySelectorAll("input[name='q"+qi+"']");
+      labels.forEach(function(inp){
+        var lab=inp.closest("label");lab.classList.remove("right","wrong");
+        if(+inp.value===q.ans)lab.classList.add("right");
+        else if(sel&&inp===sel)lab.classList.add("wrong");
+      });
+      if(sel){answered++;if(+sel.value===q.ans)score++;}
+    });
+    $("quizScore").textContent=answered<QUIZ_SET.length?("Answered "+answered+" of "+QUIZ_SET.length+" \u2014 finish them all, from memory."):("Score: "+score+" / "+QUIZ_SET.length+(score===QUIZ_SET.length?" \u2014 perfect recall. Move a confidence rating up.":score>=Math.ceil(QUIZ_SET.length*0.6)?" \u2014 strong. Re-teach the missed ones in the Feynman Lab.":" \u2014 good, now you know exactly what to re-learn. That is the point of retrieval practice."));
+  });
+}
+
+/* ============ PORTFOLIO ============ */
+function renderPortfolio(){
+  var box=$("portfolioRows");box.innerHTML="";
+  MODULES.forEach(function(m,mi){
+    var st=state.port[mi]||"todo";
+    var row=document.createElement("div");row.className="card prow reveal";
+    row.innerHTML="<div><h3>Module "+m.n+" · "+m.t+" <span class='optchip'>"+m.lvl+" project</span></h3><div class='repo'>github.com/&lt;you&gt;/"+m.proj+"</div><p>"+m.projD+"</p><p style='margin-top:6px'><a href='https://github.com/new' target='_blank' rel='noopener'>Create this repository on GitHub ↗</a></p></div>";
+    var btns=document.createElement("div");btns.className="statusbtns";
+    [["todo","Not started"],["build","Building"],["live","Live ✓"]].forEach(function(s){
+      var b=document.createElement("button");b.textContent=s[1];
+      if(st===s[0]&&s[0]==="build")b.className="on-build";
+      if(st===s[0]&&s[0]==="live")b.className="on-live";
+      if(st===s[0]&&s[0]==="todo")b.style.borderColor="var(--amber)";
+      b.addEventListener("click",function(){state.port[mi]=s[0];renderPortfolio();renderProgress();if(s[0]==="live")toast("Module "+m.n+" portfolio build is live — recruiter-visible proof. 🎉");});
+      btns.appendChild(b);
+    });
+    row.appendChild(btns);box.appendChild(row);
+  });
+  observeReveals();
+}
+
+/* ============ CERT <-> FINAL-CHECKLIST SYNC (one record per item) ============ */
+var CERT_FINAL_MAP={0:["k-pendo-basics"],1:["k-pendo-discovery"],2:["k-postman"],3:["k-jira"],4:["k-scrum"],5:["k-pdc","k-psc"],6:["k-pec"],7:["k-pendo-analytics"],8:["k-pendo-plg"],9:["k-pendo-ai"],10:["c-google-respai"],11:["k-hf-fund"],12:["k-hf-completion"],13:["k-ibm-pm"],14:["k-ibm-ai-pm"],15:["c-treford-fund","c-treford-apis"],16:["c-udacity"],17:["c-cole"],18:["k-pc-llm"],19:["c-interview-course"],20:["c-dlai"]};
+var FINAL_CERT_MAP={}; Object.keys(CERT_FINAL_MAP).forEach(function(ci){ CERT_FINAL_MAP[ci].forEach(function(fid){ (FINAL_CERT_MAP[fid]=FINAL_CERT_MAP[fid]||[]).push(+ci); }); });
+function syncCertToFinal(flatIdx,checked){ (CERT_FINAL_MAP[flatIdx]||[]).forEach(function(fid){ state.finalCheck[fid]=checked; }); }
+function syncFinalToCerts(finalId,checked){ (FINAL_CERT_MAP[finalId]||[]).forEach(function(ci){ state.certs["cert"+ci]=checked; }); }
+
+/* ============ CERTS ============ */
+function renderCerts(){
+  var box=$("certList");box.innerHTML="";var total=0,done=0,idx=0;
+  CERTS.forEach(function(grp){
+    var gl=document.createElement("div");gl.className="group-label";gl.textContent=grp.g;box.appendChild(gl);
+    var grid=document.createElement("div");grid.className="checkgrid";
+    grp.items.forEach(function(it){
+      var id="cert"+(idx++);
+      total++;if(state.certs[id])done++;
+      var lab=document.createElement("label");lab.className="check reveal";
+      lab.innerHTML="<input type='checkbox' id='"+id+"' "+(state.certs[id]?"checked":"")+"/><span><span class='ct'>"+it.t+"</span><br/><span class='cd'>"+it.d+"</span></span><span class='cbadge "+(it.free?"badge-free":"badge-paid")+"'>"+(/REPORTED|closure reported/.test(it.t)?"FLAGGED":(it.free?"FREE":"PAID · OPTIONAL"))+"</span>";
+      lab.querySelector("input").addEventListener("change",function(e){var chk=e.target.checked;state.certs[id]=chk;(CERT_FINAL_MAP[parseInt(id.slice(4),10)]||[]).forEach(function(fid){setFinalChecked(finalItemById(fid),chk);});renderCerts();renderFinalChecklist();renderCalendarCourses();renderModules();renderModulesExtra();renderMap();renderProgress();});
+      grid.appendChild(lab);
+    });
+    box.appendChild(grid);
+  });
+  $("certCount").textContent=done+" of "+total+" complete";
+  var pct=total?Math.round(done/total*100):0;
+  $("certPct").textContent=pct+"%";$("certBar").style.width=pct+"%";
+  observeReveals();
+}
+
+/* ============ PROGRESS ============ */
+function renderProgress(){
+  saveState();
+  if(typeof renderMonthCal==="function")renderMonthCal();
+  var daysDone=0; for(var dd=1;dd<=30;dd++){ if(BLOCKS.every(function(b,bi){return state.doneBlocks[dd+"-"+bi];})) daysDone++; }
+  var confVals=Object.keys(state.conf).length;
+  var solid=Object.keys(state.conf).filter(function(k){return state.conf[k]==="g";}).length;
+  var live=Object.keys(state.port).filter(function(k){return state.port[k]==="live";}).length;
+  var certDone=Object.keys(state.certs).filter(function(k){return state.certs[k];}).length;
+  var certTotal=CERTS.reduce(function(a,g){return a+g.items.length;},0);
+  var overall=Math.round((daysDone/30)*100);
+  $("navPct").textContent=overall+"% of plan";
+  var items=[
+   {b:daysDone+" / 30",s:"days complete — "+(daysDone*5)+" of 150 hours banked",p:daysDone/30*100},
+   {b:solid+" / 12",s:"modules rated Solid ("+confVals+" rated so far)",p:solid/12*100},
+   {b:live+" / 12",s:"portfolio builds live on GitHub",p:live/12*100},
+   {b:certDone+" / "+certTotal,s:"certifications & badges earned",p:certDone/certTotal*100},
+   {b:state.focusBlocks+"",s:"focus blocks finished on the timer",p:Math.min(100,state.focusBlocks/10*100)},
+   {b:"Target · 100 / day",s:"applications run by your job-application automation — not by hand; the bar fills as the automation logs them",p:0}];
+  var g=$("dashGrid");g.innerHTML="";
+  items.forEach(function(it){
+    var d=document.createElement("div");d.className="card d reveal in";
+    d.innerHTML="<b>"+it.b+"</b><span>"+it.s+"</span><div class='progress-track'><i style='width:"+Math.round(it.p)+"%'></i></div>";
+    g.appendChild(d);
+  });
+}
+
+/* ============ TIMER ============ */
+var timer={mode:"work",dur:25*60,left:25*60,running:false,int:null,cycles:0};
+var DUR={work:25*60,short:5*60,long:15*60};
+var LBL={work:"Work block",short:"Short break",long:"Long break"};
+function drawTimer(){
+  var mm=String(Math.floor(timer.left/60)).padStart(2,"0"),ss=String(timer.left%60).padStart(2,"0");
+  $("timerTime").textContent=mm+":"+ss;
+  $("timerMode").textContent=LBL[timer.mode];
+  $("timerArc").style.strokeDashoffset=(653.45*(1-timer.left/timer.dur)).toFixed(1);
+  $("timerArc").style.stroke=timer.mode==="work"?"var(--amber)":"var(--teal)";
+  var dots=$("cycleDots");dots.innerHTML="";
+  for(var i=0;i<4;i++){var d=document.createElement("i");if(i<timer.cycles%4||(timer.cycles>0&&timer.cycles%4===0&&timer.mode==="long"))d.className="full";dots.appendChild(d);}
+  $("focusCount").textContent=state.focusBlocks;
+}
+function setMode(m){
+  timer.mode=m;timer.dur=DUR[m];timer.left=DUR[m];timer.running=false;clearInterval(timer.int);
+  $("timerToggle").textContent="Start";
+  document.querySelectorAll(".modebtns button").forEach(function(b){b.classList.toggle("on",b.dataset.mode===m);});
+  drawTimer();
+}
+function initTimer(){
+  document.querySelectorAll(".modebtns button").forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.mode);});});
+  $("timerToggle").addEventListener("click",function(){
+    if(timer.running){timer.running=false;clearInterval(timer.int);$("timerToggle").textContent="Resume";return;}
+    timer.running=true;$("timerToggle").textContent="Pause";
+    timer.int=setInterval(function(){
+      timer.left--;
+      if(timer.left<=0){
+        clearInterval(timer.int);timer.running=false;$("timerToggle").textContent="Start";
+        if(timer.mode==="work"){state.focusBlocks++;timer.cycles++;renderProgress();
+          if(timer.cycles%4===0){toast("Four blocks done — take the long break. You've earned it.");setMode("long");}
+          else{toast("Work block done. Take your 5-minute break.");setMode("short");}
+        }else{toast("Break over — back to the desk.");setMode("work");}
+        return;
+      }
+      drawTimer();
+    },1000);
+    drawTimer();
+  });
+  $("timerReset").addEventListener("click",function(){setMode(timer.mode);});
+  drawTimer();
+}
+
+/* ============ MISC ============ */
+function renderBooks(){
+  var b=$("bookList");
+  BOOKS.forEach(function(t,i){var s=document.createElement("span");s.innerHTML="<i>"+(i+1)+".</i> "+t;b.appendChild(s);});
+}
+function observeReveals(){
+  if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in");});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll(".reveal:not(.in)").forEach(function(e){io.observe(e);});
+}
+function initScrollLine(){
+  window.addEventListener("scroll",function(){
+    var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    $("progressLine").style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+  },{passive:true});
+}
+function initCounters(){
+  var els=document.querySelectorAll("[data-count]");
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    var target=+e.target.dataset.count,t0=null;
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);e.target.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });},{threshold:.4});
+  els.forEach(function(e){io.observe(e);});
+}
+
+
+/* ============ LINKS REGISTRY + OVERRIDES ============ */
+var LINK_REGISTRY=[
+ {key:"pendo-basics",label:"M1 \u00b7 Pendo PM Basics certification",url:"https://www.pendo.io/product-management-basics-certification/"},
+ {key:"ibm-pm",label:"M1 \u00b7 IBM PM Professional Certificate (Coursera) \u2014 verified by open 8 Dec 2026",url:"https://www.coursera.org/professional-certificates/ibm-product-manager"},
+ {key:"ibm-rag",label:"M9/M12 \u00b7 IBM RAG and Agentic AI (Coursera) \u2014 verified by open 8 Dec 2026",url:"https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai"},
+ {key:"ibm-ai-pm",label:"M9 \u00b7 IBM AI PM Professional Certificate (Coursera)",url:"https://www.coursera.org/organizations/unext-manipal/professional-certificates/ibm-ai-product-manager"},
+ {key:"hf-unit0",label:"M9 \u00b7 Hugging Face Agents Unit 0 \u2014 verified by open 8 Dec 2026",url:"https://huggingface.co/learn/agents-course/unit0/introduction"},
+ {key:"hf-unit1",label:"M9 \u00b7 Hugging Face Agents Unit 1 (pattern-derived, not individually opened)",url:"https://huggingface.co/learn/agents-course/unit1/introduction"},
+ {key:"pendo-discovery",label:"M2 \u00b7 Pendo Product Discovery (interest-list page; direct course URL not returned)",url:"https://go.pendo.io/product-discovery-interest-list.html"},
+ {key:"pendo-analytics",label:"M7 \u00b7 Pendo Product Analytics certification",url:"https://www.pendo.io/product-analytics-certification"},
+ {key:"pendo-plg",label:"M10 \u00b7 Pendo Product-Led certification",url:"https://www.pendo.io/product-led/certification-course"},
+ {key:"pendo-ai",label:"M9 \u00b7 Pendo \u2014 Becoming an AI-native Product Manager (renamed)",url:"https://www.pendo.io/ai-for-product-management-course"},
+ {key:"pendo-academy",label:"Cert \u00b7 Pendo Academy hub",url:"https://www.pendo.io/academy/"},
+ {key:"sqlbolt",label:"M7 \u00b7 SQLBolt (unverified \u2014 domain named in sources, not opened)",url:"https://sqlbolt.com"},
+ {key:"mode-guide",label:"M7 \u00b7 Mode SQL Tutorial \u2014 third-party guide (no official URL returned)",url:"https://skilldential.com/mode-analytics-sql-tutorial/"},
+ {key:"scrum-sfc",label:"M6 \u00b7 Scrum Fundamentals Certified (SCRUMstudy)",url:"https://www.scrumstudy.com/certification/free-lifetime-primary-membership"},
+ {key:"figma-ffc",label:"M8 \u00b7 Figma wireframing tutorial \u2014 freeCodeCamp (closest verified free match, not the exact item Doc 1 names)",url:"https://www.freecodecamp.org/news/ui-ux-design-tutorial-from-zero-to-hero-with-wireframe-prototype-figma/"},
+ {key:"amplitude-academy",label:"M7 \u00b7 Amplitude Academy (domain named in sources, not opened)",url:"https://academy.amplitude.com"},
+ {key:"cole-mercer",label:"M1/M8 \u00b7 Cole Mercer Become a PM \u2014 Class Central page (follow the Udemy outlink)",url:"https://www.classcentral.com/course/udemy-become-a-product-manager-learn-the-skills-get-the-job-24923"},
+ {key:"interview-course-cc",label:"Interview \u00b7 Master the PM Interview \u2014 Class Central page",url:"https://www.classcentral.com/course/udemy-productmanagementinterview-24927"},
+ {key:"treford-library",label:"Cert \u00b7 Treford course library",url:"https://treford.africa/course-library/"},
+ {key:"treford-stack",label:"M1 \u00b7 Treford Technical PM Stack \u2014 paid \u20a650,000",url:"https://treford.africa/product/technical-product-management-stack/"},
+ {key:"treford-apis",label:"M1/M6 \u00b7 Treford APIs for PMs \u2014 now FREE",url:"https://treford.africa/product/apis-for-product-managers/"},
+ {key:"treford-api-fund",label:"M1 \u00b7 Treford API Fundamentals \u2014 paid \u20a620,000",url:"https://treford.africa/product/api-fundamentals-for-product-managers/"},
+ {key:"udacity-ab",label:"M7 \u00b7 Udacity A/B Testing (ud257) \u2014 free",url:"https://www.udacity.com/course/ab-testing--ud257"},
+ {key:"roadmap-sh",label:"M1/M11 \u00b7 roadmap.sh Product Manager roadmap",url:"https://roadmap.sh/product-manager"},
+ {key:"aced",label:"Interview \u00b7 Aced (formerly Exponent)",url:"https://aced.io"},
+ {key:"hello-interview",label:"Interview \u00b7 Hello Interview \u2014 System Design Delivery Framework",url:"https://www.hellointerview.com/learn/courses/system-design/lesson/orientation/delivery"},
+ {key:"adplist",label:"Interview \u00b7 ADPList (Verified membership charged at first booking)",url:"https://adplist.org/"},
+ {key:"gopractice",label:"M2 \u00b7 GoPractice \u2014 Growth Skills Assessment entry point",url:"https://gopractice.io/course/pm/"},
+ {key:"google-genai-path",label:"M9 \u00b7 Google Generative AI learning path",url:"https://www.cloudskillsboost.google/journeys/118"},
+ {key:"google-responsible-ai",label:"M9 \u00b7 Google Introduction to Responsible AI",url:"https://www.cloudskillsboost.google/course_templates/554"},
+ {key:"deeplearning-genai",label:"M9 \u00b7 DeepLearning.AI Generative AI for Everyone (Coursera)",url:"https://www.coursera.org/learn/generative-ai-for-everyone"},
+ {key:"netninja-playlist",label:"M9 \u00b7 Net Ninja Claude Code Tutorial \u2014 free YouTube playlist",url:"https://www.youtube.com/playlist?list=PL4cUxeGkcC9g4YJeBqChhFJwKQ9TRiivY"},
+ {key:"bytebytego",label:"M12 \u00b7 ByteByteGo YouTube channel (individual video URLs not found)",url:"http://youtube.com/@ByteByteGo"},
+ {key:"pc-cpdm",label:"M2 \u00b7 Product Compass Discovery Masterclass (slug from Doc 1, not opened)",url:"https://www.productcompass.pm/p/cpdm"},
+ {key:"pc-northstar",label:"M5/M7 \u00b7 Product Compass North Star Framework 101 (not opened)",url:"https://www.productcompass.pm/p/the-north-star-framework-101"},
+ {key:"pc-gtm",label:"M3 \u00b7 Product Compass 5 GTM Principles (not opened)",url:"https://www.productcompass.pm/p/5-gtm-principles-with-frameworks-templates"},
+ {key:"pc-risk",label:"M11 \u00b7 Product Compass How to Manage Risks (not opened)",url:"https://www.productcompass.pm/p/how-to-manage-risks-as-a-product-manager"},
+ {key:"pc-llm",label:"M9 \u00b7 Product Compass LLM Practitioner Certified PM (not opened)",url:"https://www.productcompass.pm/p/c10-llm-practitioner-pm-ai-pm"},
+ {key:"pec-teachable",label:"Cert \u00b7 Product School PEC Teachable page \u2014 closure reported, unsettled",url:"https://productschool.teachable.com/p/pec"},
+ {key:"psc-notheld",label:"M3 \u00b7 Product School PSC \u2014 reported closed, no direct URL found",url:""},
+ {key:"postman-flag",label:"Cert \u00b7 Postman Student Expert \u2014 REPORTED DISCONTINUED; blog post, not an enrolment link",url:"https://blog.postman.com/postman-student-expert-program-career-development/"},
+ {key:"interview-decode",label:"Interview \u00b7 Aced (formerly Exponent)",url:"https://aced.io"},
+ {key:"interview-igotanoffer",label:"Interview \u00b7 IGotAnOffer",url:"https://igotanoffer.com/blogs/product-manager"},
+ {key:"interview-lewis",label:"Interview \u00b7 Lewis Lin",url:"https://www.lewis-lin.com/"},
+ {key:"interview-cracking",label:"Interview \u00b7 Cracking the PM Interview",url:"https://www.crackingthepminterview.com/"},
+ {key:"interview-product",label:"Interview \u00b7 Product School resources",url:"https://productschool.com/resources"},
+];
+var VIDEOS=[
+ {mod:1,t:"Learn Product Management — Free 10-Lesson Course (Product Matinee playlist)",url:"https://www.youtube.com/playlist?list=PLH5go2jNgS9U",d:"Umbrella course across Modules 1–9 + interview prep · ~39 min full-course cut · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:2,t:"Why Your User Research Is Failing (And How to Fix It) — Series of Thoughts",url:"https://www.youtube.com/watch?v=8m5AMSWHc64",d:"User research + usability testing: interviews, surveys, neutral questions, recruiting, ethics · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:2,t:"User Research Methods for Product Managers — Uplatz (PM 11)",url:"https://www.youtube.com/watch?v=9wOHcfm_1Ts",d:"The broader methods catalogue: observation, diary studies, focus groups, bias · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:3,t:"Learn Product Strategy and Roadmapping — LearnTube",url:"https://learntube.ai/learn/course/product-strategy-and-roadmapping",d:"Video lessons + quiz per lesson · ~1 hr, 18 lessons · Free (certificate is a paid add-on) · Verified by open 8 Dec 2026",core:1,kind:"Video course / tutorial"},
+ {mod:3,t:"Learn Lean Product Management and OKRs — LearnTube",url:"https://learntube.ai/learn/course/lean-product-management-and-okrs",d:"Vision, OKRs, MVP timelines · ~3 hrs, 14 lessons · Free (certificate is a paid add-on) · Verified by open 8 Dec 2026",core:0,kind:"Video course / tutorial"},
+ {mod:3,t:"Product Management: Growing a Product (Full Course)",url:"https://www.youtube.com/watch?v=fPQKNrXChrE",d:"Strategy, pricing, unit economics, OKRs, growth loops, launching safely · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:4,t:"What is RICE Prioritisation? — Product Pathways",url:"https://www.youtube.com/watch?v=cbLyUzJwcco",d:"RICE worked end to end: Reach, Impact, Confidence, Effort, one ranking · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:5,t:"How to Build a Product Roadmap: Now, Next, Later — Product Matinee",url:"https://www.youtube.com/watch?v=GnGaXw1BnrI",d:"Now/Next/Later format, outcome themes, confidence labels, mistakes to avoid · ~3 min · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:8,t:"How to write a PRD (with examples) — Product is Life",url:"https://www.youtube.com/watch?v=Kt2YI2vmfJ8",d:"The six parts every PRD needs, with a full worked example · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:8,t:"Building Strong Relationships With Stakeholders — Parul Goel, UXDX",url:"https://www.youtube.com/watch?v=AkdJyZop2ok",d:"Build relationships before you need them; lean in on misalignment · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:8,t:"The Art Of Stakeholder Management — UXDX panel",url:"https://www.youtube.com/watch?v=873xSbPafs8",d:"Who counts as a stakeholder, engagement at each stage, real mistakes · ~30 min · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:8,t:"Saying No to Stakeholders — Uplatz (PM 29)",url:"https://www.youtube.com/watch?v=AgKj0tXKRvQ",d:"Pushing back with evidence: not now vs never, alternatives, senior stakeholders · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:10,t:"Product-Led Growth Fundamentals — ProductLed",url:"https://productled.com/plg-fundamentals",d:"Free training + exam, certificate on passing · 44 min · Free · Verified by open 8 Dec 2026",core:1,kind:"Video course / tutorial"},
+ {mod:11,t:"Identifying Project Risks — Sophia Learning",url:"https://app.sophia.org/tutorials/identifying-project-risks-2?pathway=analyze-the-beginning-of-the-project",d:"Risk matrix, ratings, contingencies — video with full transcript · Free · Verified by open 8 Dec 2026",core:1,kind:"Video course / tutorial"},
+ {mod:12,t:"How Does a URL Shortener Work? — ByteByteGo",url:"https://www.youtube.com/watch?v=HHUi8F_qAXM",d:"System design, end to end · Free · Verified by open 8 Dec 2026",core:1},
+ {mod:12,t:"Rate Limiter System Design — ByteByteGo",url:"https://www.youtube.com/watch?v=YXkOdWBwqaA",d:"Token bucket, leaky bucket, distributed enforcement with Redis · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:12,t:"Reverse Proxy vs API Gateway vs Load Balancer — ByteByteGo",url:"https://www.youtube.com/watch?v=RqfaTIWc3LQ",d:"The three compared, plainly · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:12,t:"Good APIs Vs Bad APIs: 7 Tips for API Design — ByteByteGo",url:"https://www.youtube.com/watch?v=_gQaygjm_hg",d:"API design for PMs · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:12,t:"System Design: Design YouTube — ByteByteGo",url:"https://www.youtube.com/watch?v=jWRW2xGMqSw",d:"Large-scale system design · Free · Verified by open 8 Dec 2026",core:0},
+ {mod:0,t:"Product Manager Full Course — Simplilearn (reference library only)",url:"https://www.youtube.com/watch?v=-6w0csUFe-o",d:"~33.5 hrs, full lifecycle with chapter timestamps · Free · Verified by open 8 Dec 2026 · Dip into chapters — do not watch end to end inside the 30 days",core:0},
+,
+ {mod:1,t:"Product Manager vs Project Manager — roadmap.sh pick",url:"https://www.youtube.com/watch?v=nPR6HsUO_XY",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:1,src:"roadmap.sh"},
+ {mod:1,t:"Skills Every Product Manager Needs — roadmap.sh pick",url:"https://www.youtube.com/watch?v=ysBpePyeHkU",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:2,t:"Continuous Product Discovery by Teresa Torres — roadmap.sh pick",url:"https://www.youtube.com/watch?v=a2HidFrzYIA",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:1,src:"roadmap.sh"},
+ {mod:2,t:"What is an opportunity solution tree? — roadmap.sh pick",url:"https://www.youtube.com/watch?v=y7hfQ1V1N3M",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:2,t:"What is Jobs to be Done — roadmap.sh pick",url:"https://www.youtube.com/watch?v=RQjBawcU_qg",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:3,t:"SaaS Unit Economics Tutorial — Eric Andrews — roadmap.sh pick",url:"https://www.youtube.com/watch?v=8eHInIdNfa0",d:"Pricing and unit economics, linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:5,t:"What is a Product Roadmap? — Vibhor Chandel — roadmap.sh pick",url:"https://www.youtube.com/watch?v=BJR70jnpHog",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:6,t:"Shaping in a Nutshell — Ryan Singer (Shape Up) — roadmap.sh pick",url:"https://www.youtube.com/watch?v=h_8M23wVjXk",d:"Shape Up shaping, linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:9,t:"Intro to Large Language Models — Andrej Karpathy — roadmap.sh pick",url:"https://www.youtube.com/watch?v=zjkBMFhNj_g",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:1,src:"roadmap.sh"},
+ {mod:9,t:"Introduction to Model Context Protocol (MCP) — roadmap.sh pick",url:"https://www.youtube.com/watch?v=agBbdiOPLQA",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:9,t:"Claude Code for product managers — How I AI — roadmap.sh pick",url:"https://youtu.be/oBho3hZ7MHM",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"},
+ {mod:10,t:"Four Steps To Product Led Growth — SaaS Camp — roadmap.sh pick",url:"https://www.youtube.com/watch?v=FKlZHy7ERHg",d:"Linked from roadmap.sh's own node · Free YouTube video · Listed on roadmap.sh, fetched 8 Dec 2026",core:0,src:"roadmap.sh"}];
+VIDEOS.forEach(function(v,i){LINK_REGISTRY.push({key:"vid-"+i,label:"Video · M"+(v.mod||"all")+" · "+v.t,url:v.url});});
+var BOOK_LINKS=[
+ {t:"Inspired \u2014 Cagan",type:"PAID",url:"https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/",note:"Author/publisher page. Free sample on Google Play Books \u2014 a sample, not a free full copy.",sample:"https://play.google.com/store/books/details/Marty_Cagan_Inspired?id=S8Q_DwAAQBAJ"},
+ {t:"The Lean Startup \u2014 Ries",type:"PAID",url:"https://theleanstartup.com/book",note:"Author site book page. The principles summary is free on the same site \u2014 not the full book.",sample:"https://theleanstartup.com/principles"},
+ {t:"Escaping the Build Trap \u2014 Perri",type:"PAID",url:"https://books.google.com/books?id=PQ8dMQAACAAJ&newbks=0",note:"Google Books page (publisher: O'Reilly, 2018) \u2014 preview and buy options there. No free full legal copy found.",sample:""},
+ {t:"Continuous Discovery Habits \u2014 Torres",type:"PAID",url:"https://www.producttalk.org/2021/08/continuous-discovery-habits/",note:"Author site book page. A free book-club reading guide is on Product Talk \u2014 not the full book.",sample:"https://www.producttalk.org/cdh-book-club-april-2026/"},
+ {t:"The Mom Test \u2014 Fitzpatrick",type:"PAID",url:"https://openlibrary.org/works/OL23982116W/The_mom_test",note:"Open Library work page \u2014 shows \u201ccurrently unavailable\u201d. No free full legal copy found.",sample:""},
+ {t:"The Lean Product Playbook \u2014 Olsen",type:"PAID",url:"https://books.google.com/books?id=nBUdswEACAAJ&newbks=0&hl=en",note:"Google Books page (publisher: Wiley, 2015) \u2014 preview and buy options there. No free full legal copy found.",sample:""},
+ {t:"Hooked \u2014 Eyal",type:"PAID",url:"https://www.penguinrandomhouse.com/books/317898/hooked-by-nir-eyal/",note:"Publisher page. No free full legal copy found.",sample:""},
+ {t:"Product Management in Practice \u2014 LeMay",type:"PAID",url:"https://play.google.com/store/books/details/Matt_LeMay_Product_Management_in_Practice?id=1e5vEAAAQBAJ",note:"Google Play Books (publisher: O'Reilly) \u2014 a free sample is there; the book itself is paid. The O'Reilly publisher page is the second link.",sample:"https://www.oreilly.com/library/view/product-management-in/9781491982266/?utm_source=oreilly&utm_medium=newsite&utm_campaign=segueing-into-a-product-role_related_link"},
+ {t:"Crossing the Chasm \u2014 Moore",type:"PAID",url:"https://books.google.com/books?id=-x9k0QEACAAJ&newbks=0&hl=en",note:"Google Books page (publisher: HarperCollins, 3rd edition 2014). No free full legal copy found.",sample:""},
+ {t:"Cracking the PM Interview \u2014 McDowell & Bavaro",type:"PAID",url:"https://books.google.com/books?id=vFr9nQEACAAJ",note:"Google Books page (CareerCup, 2013). Free companion files are on the official site \u2014 not the full book.",sample:""},
+ {t:"Empowered \u2014 Cagan",type:"PAID",url:"https://www.google.ca/books/edition/Empowered/e1UFEAAAQBAJ?sa=X&ved=2ahUKEwi7tM2Ah46YAxU3mGoFHX3BD48QiKUDegQIDhAE",note:"Google Books page (publisher: Wiley, 2020) \u2014 preview and buy options there. No free full legal copy found.",sample:""},
+ {t:"Good Strategy Bad Strategy \u2014 Rumelt",type:"PAID",url:"https://www.google.ca/books/edition/Good_Strategy_Bad_Strategy/0FWPDQAAQBAJ?hl=en&sa=X&ved=2ahUKEwibxoWp152XAxWlTTABHZSlDqAQiKUDegQIDhAQ",note:"Google Books page (publisher: Crown, 2011) \u2014 37-page preview there. No free full legal copy found.",sample:""},
+ {t:"7 Powers \u2014 Helmer",type:"PAID",url:"https://books.google.com/books/about/7_Powers.html?id=9p1evgAACAAJ",note:"Google Books page (publisher: Deep Strategy, 2016). No free full legal copy found.",sample:""},
+ {t:"Lean Analytics \u2014 Croll & Yoskovitz",type:"PAID",url:"https://www.google.fr/books/edition/Lean_Analytics/VJS5qQWOKUIC?sa=X&ved=2ahUKEwjYgrPj0t-XAxW2z_ACHbRTCFQQiKUDegQIChAE",note:"Google Books page (publisher: O'Reilly, 2013) \u2014 preview there. No free full legal copy found.",sample:""},
+ {t:"Measure What Matters \u2014 Doerr",type:"PAID",url:"https://www.google.ca/books/edition/Measure_What_Matters/VEtTDwAAQBAJ?sa=X&ved=2ahUKEwjDqIHfxpCXAxVCKFkFHQk8B2kQiqUDegQIGBAC",note:"Google Books page (publisher: Penguin, 2018) \u2014 35-page preview there. No free full legal copy found.",sample:""},
+];
+BOOK_LINKS.forEach(function(b,i){LINK_REGISTRY.push({key:"book-"+i,label:"Book · "+b.t,url:b.url});});
+var MODULE_LINK_LABELS=[["Pendo PM Basics","IBM PM certificate"],["Pendo Discovery — interest list","Product Compass CPDM"],["Product Compass GTM","Product School PEC — flagged"],["Product School PSC — flagged","IBM PM certificate"],["Product Compass North Star","roadmap.sh"],["Scrum Fundamentals","Treford APIs for PMs — free"],["SQLBolt","Amplitude Academy"],["IBM PM certificate","Cole Mercer (Class Central)"],["Hugging Face Agents Unit 0","IBM RAG & Agentic AI"],["Pendo PLG certification","Pendo Academy"],["roadmap.sh","Product Compass — Risk"],["ByteByteGo channel","Hugging Face Agents"]];
+var MODULE_LINKS=[["pendo-basics", "ibm-pm"], ["pendo-discovery", "pc-cpdm"], ["pc-gtm", "pec-teachable"], ["psc-notheld", "ibm-pm"], ["pc-northstar", "roadmap-sh"], ["scrum-sfc", "treford-apis"], ["sqlbolt", "amplitude-academy"], ["ibm-pm", "cole-mercer"], ["hf-unit0", "ibm-rag"], ["pendo-plg", "pendo-academy"], ["roadmap-sh", "pc-risk"], ["bytebytego", "hf-unit0"]];
+var INSPIRATIONS=[
+ {mod:1,name:"Soumi Ghosh",desc:"My product process (Discovery \u2192 Define \u2192 Prioritize \u2192 Build \u2192 Measure \u2192 Iterate) and \u201cWhy I\u2019m moving from engineering to product\u201d",url:"https://soumighosh-pm-portfolio-psi.vercel.app/",kind:"Personal site",date:"Roles dated Nov 2026\u2013Present on the page"},
+ {mod:1,name:"Clinton D\u2019Souza",desc:"How I Work: strategy and prioritisation through delivery, roadmap, requirements, stakeholder alignment",url:"https://www.clintondsouza.com/",kind:"Personal site",date:"Role dated Mar 2025\u2013Present"},
+ {mod:1,name:"Fratzeskos Dafereras",desc:"How I ended up in product and How I work \u2014 understand the problem, define what to build, decide what comes first, deliver with the team",url:"https://www.fratzeskosdafereras.com/",kind:"Personal site",date:"Portfolio dated October 2026; AI/ML certificate dated 2026"},
+ {mod:2,name:"Niranjan Pillai",desc:"ConnectSpace case study: discovery first \u2014 interviews and a survey synthesised into personas, pain points and insights before any solution",url:"https://niranjanpillaipm.in/",kind:"Personal site",date:"No date visible on the page"},
+ {mod:2,name:"Tanya deMauriac",desc:"Case study 03, 0\u21921 Enterprise SaaS Product: customer discovery with administrators from six enterprise customers",url:"https://tanyademauriac-pm.github.io/ai-product-portfolio/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:2,name:"Rachel Sitt",desc:"30-Person Usability Study and From Donor Research to OKRs: a 24-person donor-motivation study run before any code",url:"https://github.com/sittr7/sittr7.github.io",kind:"GitHub",date:"Repo created 2026-07-03; handoff planned by end of summer 2026"},
+ {mod:4,name:"Tanya deMauriac",desc:"Case study 06, Prioritizing Competing Initiatives Across Finite Resources: customer evidence, scope discipline and shared-capacity planning",url:"https://tanyademauriac-pm.github.io/ai-product-portfolio/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:4,name:"Fratzeskos Dafereras",desc:"EzyFlat case study: feature prioritisation sequenced against liquidity, trust and launch risk",url:"https://www.fratzeskosdafereras.com/",kind:"Personal site",date:"Portfolio dated October 2026; EzyFlat role Nov 2025\u2013Present"},
+ {mod:4,name:"Jyotishman Das",desc:"Case study 01, Vantage Pulse 0\u21921: impact \u00d7 effort wedge decision \u2014 led with repeatable lifecycle workflows, cut attractive edge cases",url:"https://jd-product-portfolio.github.io/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:5,name:"Clinton D\u2019Souza",desc:"Shape the roadmap from business reality: translating founder goals and market context into a roadmap; first roadmap in five years",url:"https://www.clintondsouza.com/",kind:"Personal site",date:"Role dated Mar 2025\u2013Present"},
+ {mod:5,name:"Jyotishman Das",desc:"Case study 01 execution: One roadmap, one operating model \u2014 owned requirements and sequencing across Engineering, Design, Sales and CS",url:"https://jd-product-portfolio.github.io/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:5,name:"Steffanie Williams",desc:"Product Portfolio Transformation: the roadmap turned strategy into a repeatable path to scale \u2014 Establish \u2192 Deliver \u2192 Learn \u2192 Optimize \u2192 Scale",url:"https://www.steffaniewilliams.com/product-ecosystem",kind:"Personal site",date:"No date visible on the page"},
+ {mod:6,name:"Fratzeskos Dafereras",desc:"Product Owner at Netcompany-Intrasoft: owns the backlog across 5 Agile teams (50+ people); daily stand-ups, demos, accurate backlog",url:"https://www.fratzeskosdafereras.com/",kind:"Personal site",date:"Portfolio dated October 2026; current role Nov 2025\u2013Present"},
+ {mod:6,name:"Devayani Bhosale",desc:"Backlog grooming and sprint management (Agile / Scrum / Kanban) plus a smart autofill flow delivered in one month",url:"https://devayani-bhosale-pm.github.io/",kind:"GitHub Pages",date:"Scrum Alliance certificates dated Feb 2026 on the page"},
+ {mod:6,name:"Tanya deMauriac",desc:"Case study 06: shared-capacity planning and backlog leadership across shared sprint-team capacity",url:"https://tanyademauriac-pm.github.io/ai-product-portfolio/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:7,name:"Niranjan Pillai",desc:"Spherely: product analytics dashboard starting from objectives, Meaningful Engagement Minutes as North Star; plus a SQL analytics section (funnel, cohort, retention)",url:"https://niranjanpillaipm.in/",kind:"Personal site",date:"No date visible on the page"},
+ {mod:7,name:"Kelly Connelly",desc:"PDF case study \u2014 Increasing Subscription Conversion Through Capability Discovery: event taxonomy, funnel, retention and churn analysis, guardrail metrics, 5-test experiment roadmap (synthetic data, stated on the document)",url:"https://kellyconnelly.ai/assets/documents/chatai-capability-discovery-case-study.pdf",kind:"Personal site",date:"No date visible on the document"},
+ {mod:7,name:"PM-skills sample \u2014 no named PM",desc:"Measure Dashboard Requirements: Brainshelf Resurface \u2014 a full A/B-test dashboard spec in Amplitude. Scenario names on the page are fictional characters, not a real PM",url:"https://product-on-purpose.github.io/pm-skills/samples/measure-dashboard-requirements/sample_measure-dashboard-requirements_brainshelf_resurface/",kind:"GitHub Pages",date:"Dated inside the document: 28 Feb 2026"},
+ {mod:3,name:"Steffanie Williams",desc:"Product Portfolio Transformation: three portfolio-level decisions, $4M+ revenue managed, 10M+ audience",url:"https://www.steffaniewilliams.com/product-ecosystem",kind:"Personal site",date:"No date visible on the page"},
+ {mod:3,name:"Soumi Ghosh",desc:"WHOOP case study: business model fighting brand promise caused three trust failures; plus Pricing in the Dark (Replit AI agent pricing)",url:"https://soumighosh-pm-portfolio-psi.vercel.app/",kind:"Personal site",date:"Roles dated Nov 2026\u2013Present on the page"},
+ {mod:3,name:"Niranjan Pillai",desc:"PlayNest: framed the discovery\u2192match\u2192play\u2192return loop, prioritised matching as the MVP hypothesis, defined ML use cases and their metrics",url:"https://niranjanpillaipm.in/",kind:"Personal site",date:"No date visible on the page"},
+ {mod:8,name:"Rachel Sitt",desc:"The 12-Team Purview PRD: one PRD aligned across 12 Microsoft product teams with no formal PM authority; plus a founding PRD with MVP scope, KPIs and phased roadmap",url:"https://github.com/sittr7/sittr7.github.io",kind:"GitHub",date:"Repo created 2026-07-03"},
+ {mod:8,name:"Vishal Habib",desc:"prds/ folder of AI-feature PRDs (problem, users, success metrics, scope, risks/evals) plus decision memos \u2014 which model to use, how to price an AI support-drafting feature",url:"https://github.com/vishalhabib99/ai-pm-portfolio",kind:"GitHub",date:"Repo created 2026-08-29; work grounded in sourced 2026 industry data"},
+ {mod:8,name:"Akash Poddar",desc:"Pathao Food Pickup: full PRD-to-launch case study \u2014 discovery, real-time tracking, restaurant tooling, pre-payment, no-show handling, multi-city GTM",url:"https://echo-akash.github.io/work.html",kind:"GitHub Pages",date:"One case study marked \u201cActive \u00b7 2026\u201d on the page"},
+ {mod:9,name:"Tanya deMauriac",desc:"Case study 01, AI Product Intake Agent: decision model, test results and automation guardrails; case study 02, expert-reviewed legal AI workflow with human-in-the-loop trust design",url:"https://tanyademauriac-pm.github.io/ai-product-portfolio/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:9,name:"Jyotishman Das",desc:"Evalboard: a working LLM eval suite (200-comment gold dataset, 3 prompt versions, 2 models, ship decision from results); Grounded: a RAG policy assistant with citations and live evals",url:"https://jd-product-portfolio.github.io/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:9,name:"Vishal Habib",desc:"AI PM portfolio repo: PRDs, working prototypes and honestly reported evals for agentic AI ideas, including an Agent Codebase Readiness Score PRD + prototype + case study",url:"https://github.com/vishalhabib99/ai-pm-portfolio",kind:"GitHub",date:"Repo created 2026-08-29; grounded in sourced 2026 industry data"},
+ {mod:10,name:"Marcelo Noriega",desc:"PunchNFIT case study: PLG model in full \u2014 game as low-friction entry, play \u2192 value \u2192 habit \u2192 device \u2192 ecosystem \u2192 share loop, North Star: weekly active players",url:"https://marcelonoriega.com/projects/punchnfit",kind:"Personal site",date:"No date visible on the page"},
+ {mod:10,name:"Meagan Glenn",desc:"Lavender Ora: led the AI sales agent from sales-led beta to PLG launch, time-to-first-value from 6 hours to 12 minutes, $250K in 90 days; plus a self-serve case (92% activation improvement)",url:"https://meaganglenn.me/",kind:"Personal site",date:"Head of Product role dated Oct 2026\u2013Present"},
+ {mod:10,name:"Gurleen Bhasin",desc:"Case study 8: Driving $4.2M in Revenue Expansion Through PLG Triggers and Tiered Activation \u2014 usage-based tiering, in-product upgrade nudges, 17% freemium-to-paid conversion",url:"https://www.gurleenbhasin.com/case-studies/case-study-8",kind:"Personal site",date:"No date visible on the page"},
+ {mod:11,name:"Saransh Raj",desc:"Essay from his own PM work: risk matrix vs. founder bet-the-company sprint \u2014 from derisking everything to picking which risks are worth taking",url:"https://mysaransh.com/writing/founders-dont-hedge-their-bets-thats-why-i-stopped-hedging-m-mqp0jwyn/",kind:"Personal site",date:"No date visible on the page"},
+ {mod:11,name:"Tanya deMauriac",desc:"Case study 04, Regulated SaaS Compliance Controls: led the response to an urgent compliance risk, reprioritized active work, sequenced delivery so first protection shipped first",url:"https://tanyademauriac-pm.github.io/ai-product-portfolio/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:11,name:"Akash Poddar",desc:"Algorithmic Trading case study: sequenced risk management before automation and rejected a single-indicator strategy for 500K+ retail investors",url:"https://echo-akash.github.io/work.html",kind:"GitHub Pages",date:"One case study marked \u201cActive \u00b7 2026\u201d on the page"},
+ {mod:12,name:"Akash Poddar",desc:"Pathao Food: owned the full product surface as APM \u2014 funnel, personalisation, search, monetisation, merchant platform, payments, city expansion; Biniyog 0\u21921 fintech scaled to 500K+ active users",url:"https://echo-akash.github.io/work.html",kind:"GitHub Pages",date:"One case study marked \u201cActive \u00b7 2026\u201d on the page"},
+ {mod:12,name:"Jyotishman Das",desc:"Case study 01: rebuilt a dormant add-on into a product used by 100+ paid enterprise clients (~$500K ARR), scaling participation to ~5 million employees a year",url:"https://jd-product-portfolio.github.io/",kind:"GitHub Pages",date:"No date visible on the page"},
+ {mod:12,name:"Devayani Bhosale",desc:"At greytHR, owned the HRIS/HRAS domain (7+ products) while the platform scaled 53% in customer base and 75% in revenue",url:"https://devayani-bhosale-pm.github.io/",kind:"GitHub Pages",date:"Scrum Alliance certificates dated Feb 2026 on the page"},
+];
+INSPIRATIONS.forEach(function(ins,i){ LINK_REGISTRY.push({key:"inspo-"+i,label:"Inspiration \u00b7 M"+ins.mod+" \u00b7 "+ins.name,url:ins.url}); });
+function getLinkUrl(key){ if(state.linkOverrides && state.linkOverrides[key]) return state.linkOverrides[key]; var r=LINK_REGISTRY.find(function(x){return x.key===key;}); return r?r.url:"#"; }
+function applyLinkOverrides(){ document.querySelectorAll("[data-link-key]").forEach(function(a){ a.href=getLinkUrl(a.getAttribute("data-link-key")); }); }
+
+/* modal state */
+var modalTarget=null;
+function openCourseModal(opts){
+  modalTarget=opts;
+  $("modalKicker").textContent=opts.kicker||"Course";
+  $("modalTitle").textContent=opts.title;
+  $("modalDesc").textContent=opts.desc||"";
+  var ml=$("modalLinks"); ml.innerHTML="";
+  (opts.links||[]).forEach(function(l){
+    var u=l.key?getLinkUrl(l.key):l.url;
+    if(!u){ var sp=document.createElement("span"); sp.className="btn btn-sm"; sp.textContent=l.label+" \u2014 link not held"; ml.appendChild(sp); return; }
+    var a=document.createElement("a"); a.className="btn btn-sm"; a.target="_blank"; a.rel="noopener"; a.textContent=l.label+" \u2197";
+    a.href=u; if(l.key)a.setAttribute("data-link-key",l.key);
+    ml.appendChild(a);
+  });
+  if(opts.practice){ var b=document.createElement("button"); b.className="btn btn-sm"; b.textContent="Jump to Practice ↓"; b.addEventListener("click",function(){ document.getElementById("practice").scrollIntoView({behavior:"smooth"}); }); ml.appendChild(b); }
+  $("courseModal").classList.add("open");
+}
+function closeCourseModal(mark){
+  if(mark && modalTarget){
+    if(modalTarget.type==="module"){ state.completedCourses[modalTarget.id]=true; delete state.learning[modalTarget.id]; delete state.skipped[modalTarget.id]; syncModuleFinal(modalTarget.id); }
+    if(modalTarget.type==="course"){ if(modalTarget.finalIds&&modalTarget.finalIds.length){ modalTarget.finalIds.forEach(function(fid){ setFinalChecked(finalItemById(fid),true); }); } else { state.completedCourses[modalTarget.id]=true; delete state.learning[modalTarget.id]; delete state.skipped[modalTarget.id]; syncModuleFinal(modalTarget.id); } }
+    if(modalTarget.type==="practice"){ state.completedPractice[modalTarget.id]=true; }
+    if(modalTarget.type==="book"){ state.completedBooks[modalTarget.id]=true; }
+    toast("Marked complete ✓ — "+modalTarget.title);
+    renderCalendarCourses(); renderFinalChecklist(); renderCerts(); renderModules(); renderModulesExtra(); renderMap(); renderProgress();
+  }
+  $("courseModal").classList.remove("open"); modalTarget=null;
+}
+function openLinkEditor(){
+  var list=$("linkEditorList"); list.innerHTML="";
+  LINK_REGISTRY.forEach(function(r){
+    var wrap=document.createElement("div");
+    var edited=state.linkOverrides&&state.linkOverrides[r.key]&&state.linkOverrides[r.key]!==r.url;
+    wrap.innerHTML="<label style='font-weight:700;font-size:.85rem'>"+r.label+(edited?"<span class='editedtag'>Edited</span>":"")+"</label>";
+    var inp=document.createElement("input"); inp.value=getLinkUrl(r.key); inp.setAttribute("data-link-input",r.key);
+    wrap.appendChild(inp); list.appendChild(wrap);
+  });
+  $("linkDrawer").classList.add("open");
+}
+function closeLinkEditor(){ $("linkDrawer").classList.remove("open"); }
+function saveLinkEdits(){
+  var bad=[];
+  document.querySelectorAll("[data-link-input]").forEach(function(inp){ var v=inp.value.trim(); var key=inp.getAttribute("data-link-input"); var orig=(LINK_REGISTRY.find(function(r){return r.key===key;})||{}).url||"";
+    if(v===orig){ delete state.linkOverrides[key]; return; }
+    if(v==="" ){ state.linkOverrides[key]=""; return; }
+    if(!/^https?:\/\/[^\s]+\.[^\s]+$/.test(v)){ bad.push(key); return; }
+    state.linkOverrides[key]=v; });
+  if(bad.length){ toast("Not saved — "+bad.length+" link(s) do not look like valid URLs (must start http:// or https://). Fix or clear them."); return; }
+  applyLinkOverrides(); renderCalendarCourses(); renderBooksLinks(); renderInspirations(); renderCertsLinks(); renderFinalChecklist(); renderVideos(); saveState(); openLinkEditor(); toast("Links updated ✓ — saved on this device and applied everywhere, edited links are tagged Edited.");
+}
+function resetLinkEdits(){ state.linkOverrides={}; applyLinkOverrides(); renderCalendarCourses(); renderBooksLinks(); renderInspirations(); renderFinalChecklist(); renderVideos(); saveState(); toast("All link edits reset to the original links."); }
+
+/* Each calendar course stands alone: its completion record is its Final-checklist item (same tick everywhere).
+   A null entry is a hub page with no checklist item of its own — it follows its module's state. */
+var COURSE_FINAL={"pendo-basics":["k-pendo-basics"],"ibm-pm":["k-ibm-pm"],"pendo-discovery":["k-pendo-discovery"],"pc-cpdm":["c-cpdm"],"pc-gtm":["c-gtm"],"pec-teachable":["k-pec"],"psc-notheld":["k-psc"],"pc-northstar":["c-northstar"],"roadmap-sh":["c-roadmapsh"],"scrum-sfc":["k-scrum"],"treford-apis":["c-treford-apis"],"sqlbolt":["c-sqlbolt1","c-sqlbolt2"],"amplitude-academy":["c-amplitude"],"cole-mercer":["c-cole"],"hf-unit0":["c-hf-course"],"ibm-rag":["k-ibm-rag"],"pendo-plg":["k-pendo-plg"],"pendo-academy":null,"pc-risk":["c-pc-risk"],"bytebytego":["c-bytebytego"]};
+function renderCalendarCourses(){
+  var box=$("calCourseList"); if(!box) return; box.innerHTML="";
+  MODULES.forEach(function(m,mi){
+    var links=MODULE_LINKS[mi]||[];
+    links.forEach(function(key,li){
+      var label=MODULE_LINK_LABELS[mi][li];
+      var fids=COURSE_FINAL.hasOwnProperty(key)?COURSE_FINAL[key]:null;
+      var done=fids?fids.every(function(fid){return !!(state.finalCheck&&state.finalCheck[fid]);}):!!state.completedCourses[mi];
+      var card=document.createElement("div"); card.className="card cal-course";
+      card.innerHTML="<div class='days'>"+m.days+" \u00b7 "+m.hrs+" \u00b7 Module "+m.n+" \u00b7 "+m.t+"</div><h4>"+label+"</h4><p>Standalone course for Module "+m.n+" \u2014 "+m.topics.split("\u00b7")[0]+"\u2026</p>";
+      var lp=document.createElement("p");
+      var u=getLinkUrl(key);
+      if(u){ var a=document.createElement("a"); a.className="course-link"; a.href=u; a.setAttribute("data-link-key",key); a.target="_blank"; a.rel="noopener"; a.textContent=label+" \u2197"; lp.appendChild(a); }
+      else { var sp2=document.createElement("span"); sp2.style.color="var(--ink3)"; sp2.style.fontWeight="700"; sp2.textContent=label+" \u2014 link not held"; lp.appendChild(sp2); }
+      card.appendChild(lp);
+      var act=document.createElement("div"); act.className="actions";
+      var openBtn=document.createElement("button"); openBtn.className="pill-btn primary"; openBtn.textContent=done?"Completed ✓ — reopen":"Open course →";
+      openBtn.addEventListener("click",function(){ openCourseModal({type:"course",id:mi,finalIds:fids,kicker:m.days+" · Module "+m.n+" · "+m.t,title:label,desc:m.free+" | "+m.paid,links:[{label:label,key:key}],practice:true}); });
+      var doneBtn=document.createElement("button"); doneBtn.className="pill-btn "+(done?"done":""); doneBtn.textContent=done?"✕ Completed":"✕ Mark complete";
+      doneBtn.addEventListener("click",function(){
+        if(fids){ fids.forEach(function(fid){ setFinalChecked(finalItemById(fid),!done); }); renderCerts(); renderCalendarCourses(); renderFinalChecklist(); renderModules(); renderModulesExtra(); renderMap(); renderProgress(); }
+        else { setItemState(mi, state.completedCourses[mi]?"todo":"done"); }
+      });
+      act.appendChild(openBtn); act.appendChild(doneBtn); card.appendChild(act);
+      var srow2=document.createElement("div"); srow2.className="statebtns";
+      [["learning","Learning"],["skipped","Skip for now"]].forEach(function(st){ var sb=document.createElement("button"); sb.textContent=st[1]; var cur=itemState(mi); if(cur===st[0])sb.className=st[0]==="learning"?"on-learn":"on-skip"; sb.addEventListener("click",function(){ setItemState(mi, cur===st[0]?"todo":st[0]); }); srow2.appendChild(sb); });
+      var coreTag=document.createElement("span"); coreTag.className="corechip"; coreTag.textContent="CORE · FREE FIRST"; coreTag.style.alignSelf="center"; srow2.appendChild(coreTag);
+      card.appendChild(srow2); box.appendChild(card);
+    });
+  });
+}
+function renderBooksLinks(){
+  var box=$("bookLinkList"); if(!box) return; box.innerHTML="";
+  BOOK_LINKS.forEach(function(b,i){
+    var row=document.createElement("div"); row.className="book-link-card"; row.style.flexWrap="wrap";
+    var left="<span style='flex:1;min-width:220px'><b>"+(i+1)+". "+b.t+"</b> <span class='cbadge badge-paid' style='margin-left:8px'>PAID \u00b7 NO FREE FULL COPY</span><br/><span style='font-size:.82rem;color:var(--ink2)'>"+b.note+"</span></span>";
+    row.innerHTML=left;
+    var links=document.createElement("span"); links.style.display="flex"; links.style.gap="12px"; links.style.flexWrap="wrap";
+    if(b.url){ var a=document.createElement("a"); a.className="course-link"; a.textContent="Book page \u2197"; a.target="_blank"; a.rel="noopener"; a.setAttribute("data-link-key","book-"+i); a.href=getLinkUrl("book-"+i); links.appendChild(a); }
+    else { var sp=document.createElement("span"); sp.style.fontSize=".83rem"; sp.style.color="var(--ink3)"; sp.textContent="Link not held \u2014 buy via a bookseller"; links.appendChild(sp); }
+    if(b.sample){ var sa=document.createElement("a"); sa.className="course-link"; sa.textContent="Free sample / publisher extra \u2197"; sa.target="_blank"; sa.rel="noopener"; sa.href=b.sample; links.appendChild(sa); }
+    row.appendChild(links); box.appendChild(row);
+  });
+}
+function renderInspirations(){
+  var g=$("inspoGrid"); if(!g) return; g.innerHTML="";
+  INSPIRATIONS.map(function(ins,i){return {ins:ins,i:i};}).sort(function(a,b){return a.ins.mod-b.ins.mod;}).forEach(function(x){
+    var ins=x.ins;
+    var c=document.createElement("div"); c.className="card inspo";
+    c.innerHTML="<div style='font-family:JetBrains Mono,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);font-weight:700'>Module "+ins.mod+" \u00b7 "+MODULES[ins.mod-1].t+" \u00b7 "+ins.kind+"</div><h4>"+ins.name+"</h4><p>"+ins.desc+"</p><p style='margin-top:6px;font-size:.78rem;color:var(--ink3)'>"+ins.date+" \u00b7 Verified 8 Dec 2026</p><p style='margin-top:8px'><a data-link-key='inspo-"+x.i+"' href='"+getLinkUrl("inspo-"+x.i)+"' target='_blank' rel='noopener'>Open inspiration \u2197</a></p>";
+    g.appendChild(c);
+  });
+}
+var FINAL_LIST=[
+ {id:"c-cole",grp:"course",t:"Module 1/8 \u00b7 Cole Mercer \u2014 Become a Product Manager (Udemy, modules 1\u20135)",meta:"Paid \u00b7 Class Central lists $124; Doc 1 says buy on sale, \u20a63,000\u2013\u20a65,000 stated \u00b7 via Class Central page (direct Udemy URL not returned)",badge:"PAID",bcls:"badge-paid",url:"https://www.classcentral.com/course/udemy-become-a-product-manager-learn-the-skills-get-the-job-24923"},
+ {id:"c-roadmapsh",grp:"course",t:"Module 1 \u00b7 roadmap.sh Product Manager roadmap",meta:"Free \u00b7 interactive roadmap",badge:"FREE",bcls:"badge-free",url:"https://roadmap.sh/product-manager"},
+ {id:"c-treford-fund",grp:"course",t:"Module 1 \u00b7 Treford Technical PM Fundamentals",meta:"FREE now in the Treford library (Doc 1 said paid \u2014 changed) \u00b7 4h 3m listed",badge:"FREE",bcls:"badge-free",url:"https://treford.africa/course-library/"},
+ {id:"c-treford-stack",grp:"course",t:"Module 1 \u00b7 Treford Technical PM Stack",meta:"Paid \u00b7 \u20a650,000 \u00b7 7h 52m",badge:"PAID",bcls:"badge-paid",url:"https://treford.africa/product/technical-product-management-stack/"},
+ {id:"c-treford-apis",grp:"course",t:"Module 1 \u00b7 Treford APIs for Product Managers",meta:"FREE now in the Treford library (Doc 1 said paid \u2014 changed) \u00b7 1h 54m",badge:"FREE",bcls:"badge-free",url:"https://treford.africa/product/apis-for-product-managers/"},
+ {id:"c-treford-apifund",grp:"course",t:"Module 1 \u00b7 Treford API Fundamentals for Product Managers",meta:"Paid \u00b7 \u20a620,000 \u00b7 1h 33m",badge:"PAID",bcls:"badge-paid",url:"https://treford.africa/product/api-fundamentals-for-product-managers/"},
+ {id:"c-gopractice",grp:"course",t:"Module 2 \u00b7 GoPractice \u2014 Growth Skills Assessment",meta:"Free \u00b7 45 min\u20131 hr \u00b7 course page is the entry point; direct test link not found",badge:"FREE",bcls:"badge-free",url:"https://gopractice.io/course/pm/"},
+ {id:"c-cpdm",grp:"course",t:"Module 2 \u00b7 Product Compass Discovery Masterclass (CPDM)",meta:"Price not stated \u00b7 link slug from Doc 1, not opened",badge:"PRICE NOT STATED",bcls:"badge-paid",url:"https://www.productcompass.pm/p/cpdm"},
+ {id:"c-northstar",grp:"course",t:"Module 5/7 \u00b7 Product Compass \u2014 North Star Framework 101",meta:"Price not stated \u00b7 not opened",badge:"PRICE NOT STATED",bcls:"badge-paid",url:"https://www.productcompass.pm/p/the-north-star-framework-101"},
+ {id:"c-treford-eng",grp:"course",t:"Module 8 \u00b7 Treford \u2014 What Engineering Teams Need from PMs",meta:"Price not stated \u00b7 no verified Treford URL found",badge:"LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"c-treford-qa",grp:"course",t:"Module 6 \u00b7 Treford \u2014 QA Essentials for PMs",meta:"Price not stated \u00b7 no verified Treford URL found",badge:"LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"c-sqlbolt1",grp:"course",t:"Module 7 \u00b7 SQLBolt lessons 1\u20138",meta:"Free \u00b7 About 3 hours \u00b7 link unverified (domain named in sources, not opened)",badge:"FREE",bcls:"badge-free",url:"https://sqlbolt.com"},
+ {id:"c-sqlbolt2",grp:"course",t:"Module 7 \u00b7 SQLBolt lessons 9\u201320 + Mode SQL Tutorial",meta:"Free \u00b7 Mode tutorial 4 hours \u00b7 Mode link is a third-party guide; no official Mode URL was returned",badge:"FREE",bcls:"badge-free",url:"https://skilldential.com/mode-analytics-sql-tutorial/"},
+ {id:"c-amplitude",grp:"course",t:"Module 7 \u00b7 Amplitude Academy",meta:"Free \u00b7 badges on completion \u00b7 domain named in sources, not opened",badge:"FREE",bcls:"badge-free",url:"https://academy.amplitude.com"},
+ {id:"c-udacity",grp:"course",t:"Module 7 \u00b7 Udacity A/B Testing (ud257)",meta:"Free \u00b7 5 lessons, taught by Google staff",badge:"FREE",bcls:"badge-free",url:"https://www.udacity.com/course/ab-testing--ud257"},
+ {id:"c-gtm",grp:"course",t:"Module 3 \u00b7 Product Compass \u2014 5 GTM Principles",meta:"Price not stated \u00b7 not opened",badge:"PRICE NOT STATED",bcls:"badge-paid",url:"https://www.productcompass.pm/p/5-gtm-principles-with-frameworks-templates"},
+ {id:"c-pc-vision",grp:"course",t:"Module 3 \u00b7 Product Compass \u2014 Vision, Strategy & Objectives masterclass",meta:"Price not stated \u00b7 no link held in the verified research",badge:"LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"c-figma",grp:"course",t:"Module 8 \u00b7 Figma wireframing tutorial (freeCodeCamp)",meta:"Free \u00b7 closest verified free match \u2014 Doc 1 names no specific 2-hour tutorial, so this is not presented as the exact item",badge:"FREE",bcls:"badge-free",url:"https://www.freecodecamp.org/news/ui-ux-design-tutorial-from-zero-to-hero-with-wireframe-prototype-figma/"},
+ {id:"c-google-story",grp:"course",t:"Module 7 \u00b7 Google data storytelling",meta:"Free per curriculum \u00b7 source ambiguous and unresolved in research \u2014 no link picked",badge:"LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"c-google-genai",grp:"course",t:"Module 9 \u00b7 Google Generative AI learning path",meta:"Free \u00b7 2 days per curriculum \u00b7 Generative AI Fundamentals badge",badge:"FREE",bcls:"badge-free",url:"https://www.cloudskillsboost.google/journeys/118"},
+ {id:"c-google-respai",grp:"course",t:"Module 9 \u00b7 Google Introduction to Responsible AI",meta:"Free \u00b7 Google lists ~45 min; Doc 1 plans 30 min \u00b7 completion badge",badge:"FREE",bcls:"badge-free",url:"https://www.cloudskillsboost.google/course_templates/554"},
+ {id:"c-dlai",grp:"course",t:"Module 9 \u00b7 DeepLearning.AI \u2014 Generative AI for Everyone",meta:"Free to audit \u00b7 certificate about $49 per third-party review \u00b7 6 hrs",badge:"FREE AUDIT",bcls:"badge-free",url:"https://www.coursera.org/learn/generative-ai-for-everyone"},
+ {id:"c-hf-course",grp:"course",t:"Module 9 \u00b7 Hugging Face Agents Course, Units 0\u20134 + bonus",meta:"Free \u00b7 25\u201335 hours \u00b7 Unit 0 verified by open; Units 1\u20134 URLs are pattern-derived from it, not individually opened",badge:"FREE",bcls:"badge-free",url:"https://huggingface.co/learn/agents-course/unit0/introduction"},
+ {id:"c-netninja",grp:"course",t:"Module 9 \u00b7 Net Ninja Claude Code \u2014 free YouTube playlist",meta:"Free playlist, 10 lessons, ~2 hrs \u00b7 full masterclass price not stated in the sources",badge:"FREE",bcls:"badge-free",url:"https://www.youtube.com/playlist?list=PL4cUxeGkcC9g4YJeBqChhFJwKQ9TRiivY"},
+ {id:"c-pc-resume",grp:"course",t:"Interview prep \u00b7 Product Compass \u2014 How to Ace Your PM Resume",meta:"Price not stated \u00b7 slug from Doc 1 (including its typo), not opened",badge:"PRICE NOT STATED",bcls:"badge-paid",url:"https://www.productcompass.pm/p/how-to-ace-you-product-manager-resume"},
+ {id:"c-pc-risk",grp:"course",t:"Module 11 \u00b7 Product Compass \u2014 How to Manage Risks as a PM",meta:"Price not stated \u00b7 not opened",badge:"PRICE NOT STATED",bcls:"badge-paid",url:"https://www.productcompass.pm/p/how-to-manage-risks-as-a-product-manager"},
+ {id:"c-bytebytego",grp:"course",t:"Module 12 \u00b7 ByteByteGo \u2014 5 system design videos",meta:"Free on YouTube \u00b7 channel link only; the 5 individual video URLs were not found",badge:"FREE",bcls:"badge-free",url:"http://youtube.com/@ByteByteGo"},
+ {id:"c-aced-practice",grp:"course",t:"Interview prep \u00b7 Aced (formerly Exponent) case practice, free tier",meta:"Free Basic tier \u00b7 30 minutes daily stated \u00b7 rename from Exponent confirmed in research",badge:"FREE TIER",bcls:"badge-free",url:"https://aced.io"},
+ {id:"c-interview-course",grp:"course",t:"Interview prep \u00b7 Master the Product Manager Interview (Udemy)",meta:"Paid, buy on sale \u00b7 Class Central lists $49 \u00b7 via Class Central page (direct Udemy URL not returned)",badge:"PAID",bcls:"badge-paid",url:"https://www.classcentral.com/course/udemy-productmanagementinterview-24927"},
+ {id:"k-pendo-basics",grp:"cert",t:"Pendo PM Basics certification \u2014 Module 1",meta:"Free \u00b7 About 4 hours \u00b7 badge after optional exam",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://www.pendo.io/product-management-basics-certification/"},
+ {id:"k-pendo-discovery",grp:"cert",t:"Pendo Product Discovery certification \u2014 Module 2",meta:"Free \u00b7 Credly badge \u00b7 link is the interest-list page; direct course URL not returned",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://go.pendo.io/product-discovery-interest-list.html"},
+ {id:"k-pendo-analytics",grp:"cert",t:"Pendo Product Analytics certification \u2014 Module 7",meta:"Free for a limited time (usually $149) \u00b7 7 modules, 3 hrs \u00b7 badge",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://www.pendo.io/product-analytics-certification"},
+ {id:"k-pendo-plg",grp:"cert",t:"Pendo Product-Led certification \u2014 Module 10",meta:"Free (usually $149) \u00b7 3 hrs \u00b7 badge",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://www.pendo.io/product-led/certification-course"},
+ {id:"k-pendo-ai",grp:"cert",t:"Pendo \u2014 Becoming an AI-native Product Manager (renamed from AI for PM) \u2014 Module 9",meta:"Free \u00b7 ~1 hr, 6 modules \u00b7 verifiable badge",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://www.pendo.io/ai-for-product-management-course"},
+ {id:"k-scrum",grp:"cert",t:"Scrum Fundamentals Certified (SCRUMstudy) \u2014 Module 6",meta:"Free course + exam \u00b7 About 2 hours per Doc 1 (the membership page suggests ~10 hrs \u2014 discrepancy noted)",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://www.scrumstudy.com/certification/free-lifetime-primary-membership"},
+ {id:"k-jira",grp:"cert",t:"Jira Fundamentals badge (Atlassian University) \u2014 Module 6",meta:"Free \u00b7 About 2 hours \u00b7 Credly badge \u00b7 no direct course URL was returned in research",badge:"LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"k-postman",grp:"cert",t:"Postman API Fundamentals Student Expert \u2014 FLAGGED",meta:"Reported discontinued 23 Mar 2026 by a Nov 2026 article; not confirmed on an official Postman page. Do not list as available \u2014 link is the Postman blog post, not an enrolment page",badge:"FLAGGED",bcls:"badge-paid",url:"https://blog.postman.com/postman-student-expert-program-career-development/"},
+ {id:"k-pdc",grp:"cert",t:"Product School PDC (Product Development Micro-Certification) \u2014 FLAGGED",meta:"Reported closed Apr\u2013May 2026, unsettled \u00b7 no direct PDC URL was found \u2014 do not guess one",badge:"FLAGGED \u00b7 LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"k-psc",grp:"cert",t:"Product School PSC (Product Strategy Micro-Certification) \u2014 FLAGGED",meta:"Reported closed Apr\u2013May 2026, unsettled \u00b7 no direct PSC URL was found \u2014 do not guess one",badge:"FLAGGED \u00b7 LINK NOT HELD",bcls:"badge-paid",url:""},
+ {id:"k-pec",grp:"cert",t:"Product School PEC (Product Analytics Micro-Certification) \u2014 FLAGGED",meta:"Reported closed Apr\u2013May 2026, unsettled \u00b7 Teachable page found in search but not opened",badge:"FLAGGED",bcls:"badge-paid",url:"https://productschool.teachable.com/p/pec"},
+ {id:"k-ibm-pm",grp:"cert",t:"IBM Product Manager Professional Certificate \u2014 certificate group",meta:"Paid via Coursera subscription; free via financial aid \u00b7 IBM digital badge \u00b7 VERIFIED by opening, 8 Dec 2026",badge:"CERTIFICATE",bcls:"badge-free",url:"https://www.coursera.org/professional-certificates/ibm-product-manager"},
+ {id:"k-ibm-ai-pm",grp:"cert",t:"IBM AI Product Manager Professional Certificate \u2014 certificate group",meta:"Paid via subscription; free enrolment + financial aid route per plan \u00b7 search-verified; canonical short URL not asserted",badge:"CERTIFICATE",bcls:"badge-free",url:"https://www.coursera.org/organizations/unext-manipal/professional-certificates/ibm-ai-product-manager"},
+ {id:"k-ibm-rag",grp:"cert",t:"IBM RAG and Agentic AI Professional Certificate \u2014 certificate group",meta:"Paid via Coursera subscription; audit-free option stated in FAQ \u00b7 VERIFIED by opening, 8 Dec 2026",badge:"CERTIFICATE",bcls:"badge-free",url:"https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai"},
+ {id:"k-hf-fund",grp:"cert",t:"Hugging Face \u2014 Certificate of Fundamentals \u2014 certificate group",meta:"Free \u00b7 on completing Unit 1",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://huggingface.co/learn/agents-course/unit0/introduction"},
+ {id:"k-hf-completion",grp:"cert",t:"Hugging Face \u2014 Certificate of Completion (GAIA 30%+) \u2014 certificate group",meta:"Free \u00b7 Unit 1 + one use-case assignment + final challenge / GAIA 30%+",badge:"FREE \u00b7 CERT",bcls:"badge-free",url:"https://huggingface.co/learn/agents-course/unit0/introduction"},
+ {id:"k-pc-llm",grp:"cert",t:"Product Compass \u2014 LLM Practitioner Certified PM \u2014 certificate group",meta:"Price not stated \u00b7 free knowledge test for subscribers per research \u00b7 not opened",badge:"CERTIFICATE",bcls:"badge-paid",url:"https://www.productcompass.pm/p/c10-llm-practitioner-pm-ai-pm"},
+ {id:"k-pc-agents",grp:"cert",t:"Product Compass \u2014 AI Agents Certified PM \u2014 certificate group",meta:"Price not stated \u00b7 URL not found in research",badge:"LINK NOT HELD",bcls:"badge-paid",url:""},
+];
+FINAL_LIST.forEach(function(it){ if(it.url) LINK_REGISTRY.push({key:"final-"+it.id,label:"Final checklist \u00b7 "+it.t,url:it.url}); });
+function finalRow(it){
+  var isDone=!!(state.finalCheck&&state.finalCheck[it.id]);
+  it._lk=it.url?("final-"+it.id):"";
+  var row=document.createElement("div"); row.className="check";
+  var linkHtml=it.url?(" <a class='course-link' "+(it._lk?("data-link-key='"+it._lk+"'"):"")+" href='"+(it._lk?getLinkUrl(it._lk):it.url)+"' target='_blank' rel='noopener'>Open \u2197</a>"):(" <span style='color:var(--ink3);font-weight:700'>Link not held</span>");
+  row.innerHTML="<input type='checkbox' "+(isDone?"checked":"")+" aria-label='"+it.t.replace(/'/g,"")+"' /><span style='flex:1'><span class='ct'>"+it.t+"</span><br/><span class='cd'>"+it.meta+"</span>"+linkHtml+"</span><span class='cbadge "+it.bcls+"'>"+it.badge+"</span>";
+  row.querySelector("input").addEventListener("change",function(e){ setFinalChecked(it,e.target.checked);
+    renderCerts(); renderCalendarCourses(); renderModules(); renderModulesExtra(); renderMap(); renderFinalChecklist(); renderProgress(); });
+  return row;
+}
+function renderFinalChecklist(){
+  var fc=$("finalCourses"), fcert=$("finalCerts"), fint=$("finalInterview"); if(!fc) return;
+  fc.innerHTML=""; fcert.innerHTML=""; fint.innerHTML=""; var total=0,done=0;
+  FINAL_LIST.forEach(function(it){
+    total++; if(state.finalCheck&&state.finalCheck[it.id])done++;
+    (it.grp==="cert"?fcert:fc).appendChild(finalRow(it));
+  });
+  var preps=[
+    {t:"136-question bank \u2014 21 model answers practised aloud",d:"Week 4 \u00b7 3\u20135 min per answer, structure first"},
+    {t:"115 rapid-fire \u2014 two rounds a day in Week 4",d:"Product sense, metrics, strategy, behavioural, estimation, AI"},
+    {t:"Night-before checklist completed",d:"90-sec intro, 3 STAR stories, frameworks cold, 3 questions for interviewer"},
+    {t:"Aced (formerly Exponent) / IGotAnOffer mock \u2014 one timed mock done",d:"Open via the Interview bank links above \u00b7 ADPList charges a Verified membership at first booking"}
+  ];
+  preps.forEach(function(pr,pi){
+    total++; var key="prep-"+pi; var fd=state.finalCheck&&state.finalCheck[key]; if(fd)done++;
+    var row=document.createElement("div"); row.className="check";
+    row.innerHTML="<input type='checkbox' "+(fd?"checked":"")+" /><span style='flex:1'><span class='ct'>"+pr.t+"</span><br/><span class='cd'>"+pr.d+"</span></span><span class='cbadge badge-free'>PREP</span>";
+    row.querySelector("input").addEventListener("change",function(e){ if(!state.finalCheck)state.finalCheck={}; state.finalCheck[key]=e.target.checked; renderFinalChecklist(); });
+    fint.appendChild(row);
+  });
+  $("finalCount").textContent=done+" of "+total+" complete";
+  var pct=total?Math.round(done/total*100):0; $("finalPct").textContent=pct+"%"; $("finalBar").style.width=pct+"%";
+}
+function renderCertsLinks(){ /* cert cards already have text; add open links via final checklist + calendar */ }
+function renderModulesExtra(){
+  // add course open buttons into module details if not present
+  document.querySelectorAll("#modGrid .mod").forEach(function(card,mi){
+    var existing=card.querySelector(".mod-open-btn");
+    if(existing){ existing.textContent=state.completedCourses[mi]?"✓ Completed — reopen course":"Open course → finish → ✕ to complete"; return; }
+    var btn=document.createElement("button"); btn.className="pill-btn primary mod-open-btn"; btn.textContent=state.completedCourses[mi]?"✓ Completed — reopen course":"Open course → finish → ✕ to complete"; btn.style.marginTop="10px";
+    btn.addEventListener("click",function(){ var links=MODULE_LINKS[mi]; openCourseModal({type:"module",id:mi,kicker:MODULES[mi].days+" · Module "+MODULES[mi].n,title:MODULES[mi].t,desc:MODULES[mi].free,links:[{label:MODULE_LINK_LABELS[mi][0],key:links[0]},{label:MODULE_LINK_LABELS[mi][1],key:links[1]}],practice:true}); });
+    card.appendChild(btn);
+  });
+}
+function initPracticeModule(){
+  var sel=$("practiceModuleSelect"); if(!sel) return;
+  sel.innerHTML=""; MODULES.forEach(function(m,mi){ var o=document.createElement("option"); o.value=mi; o.textContent="Module "+m.n+" — "+m.t; sel.appendChild(o); });
+  function syncFromDay(){ var mi=DAYMOD[state.day]||0; sel.value=mi; updatePracticeModule(mi,false); }
+  function updatePracticeModule(mi,announce){
+    state.practiceModule=mi;
+    var fc=CARDS.filter(function(c){return c.m===mi+1;}).length;
+    var fq=QUIZ.filter(function(q){return q.m===mi+1;}).length;
+    $("practiceModuleNote").textContent="Module "+MODULES[mi].n+" deck: "+fc+" flashcard"+(fc===1?"":"s")+", "+(fq?fq+" quiz question"+(fq===1?"":"s"):"no banked quiz questions \u2014 full mixed quiz shown")+" \u2014 skip or fast-forward anytime.";
+    var filtered=CARDS.map(function(c,i){return {c:c,i:i};}).filter(function(x){return x.c.m===mi+1;});
+    if(filtered.length){ state.cardIdx=filtered[0].i; }
+    renderCard(); renderQuiz(mi);
+    var fey=$("feyModule"); if(fey){ fey.value=mi; $("feyPrompt").innerHTML="<b>Teach this:</b> "+MODULES[mi].fey; }
+    if(announce) toast("Practice now on Module "+MODULES[mi].n);
+  }
+  sel.addEventListener("change",function(){ updatePracticeModule(+sel.value,true); });
+  $("practicePrev").addEventListener("click",function(){ var v=Math.max(0,(+sel.value)-1); sel.value=v; updatePracticeModule(v,true); });
+  $("practiceNext").addEventListener("click",function(){ var v=Math.min(11,(+sel.value)+1); sel.value=v; updatePracticeModule(v,true); });
+  $("openCurrentCourse").addEventListener("click",function(){ var mi=+sel.value; var links=MODULE_LINKS[mi]; openCourseModal({type:"module",id:mi,kicker:MODULES[mi].days,title:MODULES[mi].t,desc:MODULES[mi].free,links:[{label:MODULE_LINK_LABELS[mi][0],key:links[0]},{label:MODULE_LINK_LABELS[mi][1],key:links[1]}],practice:true}); });
+  var flashNext=$("flashNext"); if(flashNext) flashNext.addEventListener("click",function(){ var _l=cardList(); var _p=_l.indexOf(state.cardIdx); state.cardIdx=_l[(_p+1)%_l.length]; renderCard(); });
+  var flashPrev=$("flashPrev"); if(flashPrev) flashPrev.addEventListener("click",function(){ var _l=cardList(); var _p=_l.indexOf(state.cardIdx); state.cardIdx=_l[(_p-1+_l.length)%_l.length]; renderCard(); });
+  var quizSkip=$("quizSkip"); if(quizSkip) quizSkip.addEventListener("click",function(){ var v=Math.min(11,(+sel.value)+1); sel.value=v; updatePracticeModule(v,true); document.getElementById("practice").scrollIntoView({behavior:"smooth"}); });
+  document.querySelectorAll("[data-complete-practice]").forEach(function(b){ b.addEventListener("click",function(){ var k=b.getAttribute("data-complete-practice"); openCourseModal({type:"practice",id:k,kicker:"Practice",title:k.charAt(0).toUpperCase()+k.slice(1)+" — Module "+MODULES[+sel.value].n,desc:"Finish this practice set, then close with ✕ to mark it complete for this module.",links:[],practice:false}); }); });
+  syncFromDay();
+}
+
+/* ============ ROADMAP.SH IMPORT: states, map, month calendar, videos, search, settings ============ */
+function itemState(mi){ if(state.completedCourses[mi])return "done"; if(state.learning&&state.learning[mi])return "learning"; if(state.skipped&&state.skipped[mi])return "skipped"; return "todo"; }
+function finalItemModules(it){ var mt=(it.t||"").match(/Module ([\d\/]+)/); if(!mt)return []; return mt[1].split("/").map(function(x){return parseInt(x,10);}); }
+function finalItemById(id){ for(var i=0;i<FINAL_LIST.length;i++){ if(FINAL_LIST[i].id===id)return FINAL_LIST[i]; } return null; }
+/* One shared tick routine: a Final-checklist item, its Certifications twin and its module(s) are a single record.
+   Ticking the item anywhere ticks it everywhere; unticking clears the module only when no other ticked item covers it. */
+function setFinalChecked(it,checked){
+  if(!it)return;
+  if(!state.finalCheck)state.finalCheck={};
+  state.finalCheck[it.id]=!!checked;
+  syncFinalToCerts(it.id,!!checked);
+  finalItemModules(it).forEach(function(mm){
+    var mi=mm-1;
+    if(checked){ state.completedCourses[mi]=true; delete state.learning[mi]; delete state.skipped[mi]; }
+    else { var still=FINAL_LIST.some(function(o){ return o.id!==it.id && state.finalCheck[o.id] && finalItemModules(o).indexOf(mm)>-1; }); if(!still) delete state.completedCourses[mi]; }
+  });
+}
+function syncModuleFinal(mi){
+  var n=MODULES[mi].n;
+  FINAL_LIST.forEach(function(it){
+    var mods=finalItemModules(it); if(mods.indexOf(n)===-1)return;
+    var val=mods.every(function(mm){return !!state.completedCourses[mm-1];});
+    if(!!state.finalCheck[it.id]!==val){ state.finalCheck[it.id]=val; syncFinalToCerts(it.id,val); }
+  });
+}
+function setItemState(mi,st){
+  if(st==="done"){ state.completedCourses[mi]=true; delete state.learning[mi]; delete state.skipped[mi]; }
+  else if(st==="learning"){ state.learning[mi]=true; delete state.skipped[mi]; delete state.completedCourses[mi]; }
+  else if(st==="skipped"){ state.skipped[mi]=true; delete state.learning[mi]; delete state.completedCourses[mi]; }
+  else { delete state.learning[mi]; delete state.skipped[mi]; delete state.completedCourses[mi]; }
+  syncModuleFinal(mi);
+  renderCalendarCourses(); renderFinalChecklist(); renderCerts(); renderModules(); renderModulesExtra(); renderMap(); renderProgress(); updateTimeCheck();
+}
+function renderMap(){
+  var box=$("mapList"); if(!box)return; box.innerHTML="";
+  var hereMi=DAYMOD[state.day]||0;
+  MODULES.forEach(function(m,mi){
+    var st=itemState(mi);
+    var node=document.createElement("div"); node.className="mapnode"+(st==="done"?" done":"")+(mi===hereMi?" here":"");
+    node.innerHTML="<div class='dot'>"+(st==="done"?"✓":m.n)+"</div><div style='flex:1'><h4>"+m.t+(mi===hereMi?"<span class='youhere'>YOU ARE HERE</span>":"")+"</h4><p>"+m.days+" · "+m.hrs+" · Portfolio: "+m.proj+" ("+m.lvl+") · State: <b>"+(st==="done"?"Done":st==="learning"?"Learning":st==="skipped"?"Skip — returns next review":"Not started")+"</b></p></div>";
+    var ob=document.createElement("button"); ob.className="pill-btn"; ob.textContent="Open →"; ob.addEventListener("click",function(){ document.getElementById("modules").scrollIntoView({behavior:"smooth"}); });
+    node.appendChild(ob); box.appendChild(node);
+  });
+}
+function renderMonthCal(){
+  var box=$("monthCal"); if(!box)return; box.innerHTML="";
+  var head=document.createElement("div"); head.className="mcal-head"; ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d){var c=document.createElement("div");c.textContent=d;head.appendChild(c);}); box.appendChild(head);
+  var start=new Date(2026,11,7); // Mon 7 Dec 2026
+  var BAR_SHORT={1:"What a PM is",2:"Discovery",3:"Strategy",4:"Prioritisation",5:"Roadmaps",6:"Agile & sprints",7:"Metrics",8:"PRD writing",9:"AI PM",10:"PLG",11:"Risk",12:"Scaling"};
+  for(var w=0;w<5;w++){
+    var row=document.createElement("div"); row.className="mcal-week";
+    for(var i=0;i<7;i++){
+      var dt=new Date(start.getTime()+(w*7+i)*86400000);
+      var studyDay=Math.round((dt-new Date(2026,11,9))/86400000)+1;
+      var inRange=studyDay>=1&&studyDay<=30;
+      var cell=document.createElement("div"); cell.className="mcal-day"+(inRange?"":" out")+((studyDay===state.day)?" today":"");
+      cell.innerHTML="<b>"+dt.getDate()+"</b> "+dt.toLocaleDateString("en-GB",{month:"short"})+(inRange?"<br/>Day "+studyDay:"");
+      if(inRange){
+        var mi=DAYMOD[studyDay];
+        var chip=document.createElement("div"); chip.className="mcal-bar"+(state.completedCourses[mi]?" done":""); chip.style.marginTop="4px";
+        chip.textContent="M"+(mi+1)+" \u00b7 "+(BAR_SHORT[mi+1]||MODULES[mi].t);
+        cell.appendChild(chip);
+      }
+      row.appendChild(cell);
+    }
+    box.appendChild(row);
+  }
+}
+function renderVideos(){
+  var g=$("vidGrid"); if(!g)return; g.innerHTML="";
+  VIDEOS.forEach(function(v,i){
+    var c=document.createElement("div"); c.className="card vid";
+    c.innerHTML="<div style='font-family:JetBrains Mono,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);font-weight:700'>"+(v.mod?("Module "+v.mod+" · "+MODULES[v.mod-1].t):"All modules · reference library")+(v.src?" · via roadmap.sh":"")+(v.kind?" · "+v.kind:" · YouTube video")+"</div><h4>"+v.t+"</h4><p>"+v.d+"</p><p style='margin-top:8px'><span class='"+(v.core?"corechip":"optchip")+"'>"+(v.core?"CORE":"OPTIONAL")+"</span><a class='course-link' data-link-key='vid-"+i+"' href='"+getLinkUrl("vid-"+i)+"' target='_blank' rel='noopener'>Watch ↗</a></p>";
+    g.appendChild(c);
+  });
+}
+function updateTimeCheck(){
+  var el=$("timeCheck"); if(!el)return;
+  var daysDone=Object.keys(state.doneDays).length;
+  var todayMins=0; BLOCKS.forEach(function(b,bi){ if(state.doneBlocks[state.day+"-"+bi]) todayMins+=b.mins; });
+  var hrs=daysDone*5 + (state.doneDays[state.day]?0:todayMins/60);
+  el.textContent=Math.round(hrs*10)/10+" of 150 hours used";
+}
+function initSearch(){
+  var inp=$("siteSearch"); if(!inp)return;
+  inp.addEventListener("input",function(){
+    var q=inp.value.trim().toLowerCase(); var note=$("searchNote");
+    document.querySelectorAll("#modGrid .mod").forEach(function(card){ card.style.display=(!q||card.textContent.toLowerCase().indexOf(q)>-1)?"":"none"; });
+    if(!q){ note.textContent=""; return; }
+    var fc=CARDS.filter(function(c){return (c.q+" "+c.a).toLowerCase().indexOf(q)>-1;}).length;
+    var fq=QUIZ.filter(function(x){return (x.q+" "+x.opts.join(" ")).toLowerCase().indexOf(q)>-1;}).length;
+    note.textContent="Search: "+fc+" flashcard(s) and "+fq+" quiz question(s) also match “"+inp.value.trim()+"” — they live in Practice, filtered by the Current Module picker.";
+  });
+}
+function initSettings(){
+  var sel=$("resetModuleSel"); if(!sel)return;
+  MODULES.forEach(function(m,mi){ var o=document.createElement("option"); o.value=mi; o.textContent="Module "+m.n+" — "+m.t; sel.appendChild(o); });
+  $("resetStatesBtn").addEventListener("click",function(){ state.learning={}; state.skipped={}; renderCalendarCourses(); renderModules(); renderModulesExtra(); renderMap(); toast("Learning / Skip states cleared — Done records untouched."); });
+  $("resetLinksBtn").addEventListener("click",function(){ resetLinkEdits(); });
+  $("resetModuleBtn").addEventListener("click",function(){ var mi=+sel.value; setItemState(mi,"todo"); if(state.finalCheck){ FINAL_LIST.forEach(function(it){ if(finalItemModules(it).indexOf(MODULES[mi].n)>-1) state.finalCheck[it.id]=false; }); renderFinalChecklist(); } toast("Module "+MODULES[mi].n+" reset — its Done, Learning and Skip states cleared."); });
+}
+
+/* ============ INIT ============ */
+renderDaySelect();renderToday();renderModules();renderMap();renderMonthCal();renderVideos();initSearch();initSettings();updateTimeCheck();renderFeynman();initCards();renderQuiz();renderPortfolio();renderCerts();renderProgress();renderBooks();initTimer();initScrollLine();initCounters();observeReveals();renderCalendarCourses();renderBooksLinks();renderInspirations();renderFinalChecklist();renderModulesExtra();initPracticeModule();applyLinkOverrides();
+$("prevDay").addEventListener("click",function(){if(state.day>1){state.day--;renderToday();}});
+$("nextDay").addEventListener("click",function(){if(state.day<30){state.day++;renderToday();}});
+$("daySelect").addEventListener("change",function(){state.day=+this.value;renderToday();});
+$("markDay").addEventListener("click",function(){BLOCKS.forEach(function(b,bi){state.doneBlocks[state.day+"-"+bi]=true;});renderToday();renderProgress();});
+$("modalClose").addEventListener("click",function(){closeCourseModal(true);});
+$("modalMarkDone").addEventListener("click",function(){closeCourseModal(true);});
+$("modalJustClose").addEventListener("click",function(){closeCourseModal(false);});
+$("courseModal").addEventListener("click",function(e){if(e.target===this)closeCourseModal(false);});
+var _nup=$("navUpdateLinks"); if(_nup)_nup.addEventListener("click",openLinkEditor);
+// keep practice module in sync when day changes via day nav - patch renderToday hook: observe daySelect changes already call renderToday, also sync practice select after 50ms
+$("daySelect").addEventListener("change",function(){ setTimeout(function(){ var s=$("practiceModuleSelect"); if(s){ var mi=DAYMOD[state.day]||0; s.value=mi; var ev=new Event("change"); s.dispatchEvent(ev);} },60); });
+$("resetBtn").addEventListener("click",function(){state.doneBlocks={};state.doneDays={};state.conf={};state.certs={};state.port={};state.focusBlocks=0;state.learning={};state.skipped={};state.completedCourses={};state.finalCheck={};state.completedPractice={};state.completedBooks={};state.linkOverrides=state.linkOverrides;renderCalendarCourses();renderFinalChecklist();renderMap();CARDS.forEach(function(c,i){state.cardDue[i]=1;});state.cardIdx=0;renderToday();renderModules();renderPortfolio();renderCerts();renderCard();renderProgress();toast("Session reset — fresh desk, fresh month.");});
+</script>
+</body>
+</html>
