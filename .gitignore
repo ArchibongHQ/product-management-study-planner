@@ -1,0 +1,9 @@
+# Static single-file HTML project
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+node_modules/
+dist/
+*.zip
