@@ -1,6 +1,6 @@
 # Product Management Study Planner
 
-A 30-day, 5-hours-a-day product management study planner — about 150 hours in total — as a single offline web page: 12 modules, free certified sources first, Feynman teach-back, flashcards, portfolio projects, and a certification checklist. For anyone learning product management who wants a day-by-day plan instead of a pile of bookmarks.
+**Product Management Study Planner is an offline web page to help people learning product management follow a day-by-day study plan instead of a pile of bookmarks with free certified sources first, teach-back exercises, flashcards and portfolio projects over 30 days.**
 
 **Status:** active · v0.1.0 · runs in any modern browser, fully offline, no account.
 
