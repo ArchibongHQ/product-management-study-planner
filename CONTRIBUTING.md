@@ -1,6 +1,6 @@
 # Contributing
 
-Claude, Codex or any coding agent — and any human — can work on this repo.
+Claude, Codex or any coding agent, and any human, can work on this repo.
 
 ## Report a problem
 

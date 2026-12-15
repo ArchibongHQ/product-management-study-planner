@@ -1,4 +1,4 @@
-# Product Management Study Planner — project rules
+# Product Management Study Planner: project rules
 
 For Claude, Codex or any coding agent, and any human contributor.
 

@@ -4,7 +4,7 @@ This planner is a single offline HTML file with no account, no server, and no da
 
 ## Reporting a concern
 
-If you find a security issue — for example, a link in the planner that leads somewhere unsafe, or a way the file could expose local data — please open an issue describing it, without including any personal data or credentials. Do not post secrets in an issue.
+If you find a security issue, for example, a link in the planner that leads somewhere unsafe, or a way the file could expose local data, please open an issue describing it, without including any personal data or credentials. Do not post secrets in an issue.
 
 ## Scope
 
